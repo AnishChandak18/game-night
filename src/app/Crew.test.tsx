@@ -1,0 +1,99 @@
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router";
+import { GameNightProvider } from "../core/GameNightProvider.tsx";
+import { loadAll } from "../core/storage.ts";
+import { Crew } from "./Crew.tsx";
+
+function renderCrew() {
+  return render(
+    <GameNightProvider>
+      <MemoryRouter>
+        <Crew />
+      </MemoryRouter>
+    </GameNightProvider>,
+  );
+}
+
+async function addPlayers(user: ReturnType<typeof userEvent.setup>, names: string[]) {
+  await user.click(screen.getByRole("button", { name: "Add player" }));
+  const dialog = screen.getByRole("dialog", { name: "Add a player" });
+  for (const name of names) {
+    await user.type(within(dialog).getByLabelText("Name"), name);
+    await user.click(within(dialog).getByRole("button", { name: "Add" }));
+  }
+  await user.click(within(dialog).getByRole("button", { name: "Done" }));
+}
+
+function playerNames() {
+  return within(screen.getByRole("list", { name: "Players" }))
+    .getAllByRole("button")
+    .map((button) => button.textContent)
+    .filter((text) => text !== "Add player");
+}
+
+async function settle() {
+  await waitFor(async () => {
+    expect((await loadAll()).crews.length).toBeGreaterThan(0);
+  });
+}
+
+describe("Crew setup", () => {
+  it("adds players into a new crew and keeps them after a reload", async () => {
+    const user = userEvent.setup();
+    const { unmount } = renderCrew();
+
+    await addPlayers(user, ["Riya", "Anish", "Kabir"]);
+    expect(playerNames()).toEqual(["RRiya", "AAnish", "KKabir"]);
+    expect(screen.getByRole("radio", { name: "My crew" })).toBeChecked();
+
+    await settle();
+    unmount();
+    renderCrew();
+
+    expect(await screen.findByRole("button", { name: /^Riya/ })).toBeInTheDocument();
+    expect(playerNames()).toHaveLength(3);
+  });
+
+  it("explains why a duplicate name is refused", async () => {
+    const user = userEvent.setup();
+    renderCrew();
+    await user.click(screen.getByRole("button", { name: "Add player" }));
+    const dialog = screen.getByRole("dialog", { name: "Add a player" });
+    await user.type(within(dialog).getByLabelText("Name"), "Riya{Enter}");
+    await user.type(within(dialog).getByLabelText("Name"), "riya{Enter}");
+    expect(within(dialog).getByRole("alert")).toHaveTextContent("That name is already taken.");
+  });
+
+  it("renames and removes a player", async () => {
+    const user = userEvent.setup();
+    renderCrew();
+    await addPlayers(user, ["Riya", "Anish"]);
+
+    await user.click(screen.getByRole("button", { name: /^Riya/ }));
+    const renameDialog = screen.getByRole("dialog", { name: "Rename player" });
+    const nameInput = within(renameDialog).getByLabelText("Name");
+    await user.clear(nameInput);
+    await user.type(nameInput, "Riya S{Enter}");
+    expect(playerNames()).toEqual(["RRiya S", "AAnish"]);
+
+    await user.click(screen.getByRole("button", { name: /^Anish/ }));
+    await user.click(screen.getByRole("button", { name: "Remove Anish" }));
+    await user.click(within(screen.getByRole("dialog", { name: "Remove Anish?" })).getByRole("button", { name: "Remove" }));
+    expect(playerNames()).toEqual(["RRiya S"]);
+  });
+
+  it("creates a second crew and switches between crews", async () => {
+    const user = userEvent.setup();
+    renderCrew();
+    await addPlayers(user, ["Riya"]);
+
+    await user.click(screen.getByRole("button", { name: "New crew" }));
+    await user.type(screen.getByLabelText("Crew name"), "Family{Enter}");
+    expect(screen.getByRole("radio", { name: "Family" })).toBeChecked();
+    expect(playerNames()).toEqual([]);
+
+    await user.click(screen.getByRole("radio", { name: "My crew" }));
+    expect(playerNames()).toEqual(["RRiya"]);
+  });
+});

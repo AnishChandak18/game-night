@@ -1,0 +1,48 @@
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  margin: auto auto 0;
+  padding: 0;
+  border: var(--border-hero);
+  border-bottom: none;
+  border-radius: var(--radius-hero) var(--radius-hero) 0 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sheet::backdrop {
+  background: rgb(26 16 35 / 0.55);
+}
+
+.sheet[open] {
+  animation: rise 180ms ease-out;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px var(--screen-pad) calc(22px + env(safe-area-inset-bottom));
+}
+
+.title {
+  font-size: 26px;
+}
+
+.description {
+  margin: -8px 0 0;
+  color: var(--muted-on-paper);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}

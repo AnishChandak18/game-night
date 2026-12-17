@@ -2,6 +2,7 @@ export const colours = {
   paper: "#FFF1DC",
   ink: "#1A1023",
   red: "#E8364F",
+  redText: "#B3203A",
   yellow: "#FFC23C",
   teal: "#2BB5A0",
   violet: "#8F6CFF",

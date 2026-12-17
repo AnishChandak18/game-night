@@ -9,6 +9,7 @@ describe("colour tokens", () => {
     ["--paper", colours.paper],
     ["--ink", colours.ink],
     ["--red", colours.red],
+    ["--red-text", colours.redText],
     ["--yellow", colours.yellow],
     ["--teal", colours.teal],
     ["--violet", colours.violet],
@@ -45,6 +46,8 @@ describe("text contrast", () => {
     ["muted text on ink", colours.mutedOnInk, colours.ink],
     ["yellow timer digits on ink", colours.yellow, colours.ink],
     ["white overflow count on ink", colours.white, colours.ink],
+    ["red-text eyebrows and links on paper", colours.redText, colours.paper],
+    ["red-text errors on white", colours.redText, colours.white],
   ])("%s meets 4.5:1", (_description, foreground, background) => {
     expect(contrastRatio(foreground, background)).toBeGreaterThanOrEqual(WCAG_AA_NORMAL);
   });
