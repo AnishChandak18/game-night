@@ -13,6 +13,18 @@ if (typeof HTMLDialogElement.prototype.showModal !== "function") {
   };
 }
 
+Object.defineProperty(window, "matchMedia", {
+  writable: true,
+  value: (query: string) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+    dispatchEvent: () => false,
+  }),
+});
+
 afterEach(async () => {
   cleanup();
   await closeGameNightDb();

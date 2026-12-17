@@ -1,0 +1,372 @@
+{
+  "id": "food",
+  "label": "Indian food",
+  "words": {
+    "easy": [
+      {
+        "en": "Biryani",
+        "hi": null
+      },
+      {
+        "en": "Samosa",
+        "hi": null
+      },
+      {
+        "en": "Butter Chicken",
+        "hi": null
+      },
+      {
+        "en": "Dosa",
+        "hi": null
+      },
+      {
+        "en": "Idli",
+        "hi": null
+      },
+      {
+        "en": "Pani Puri",
+        "hi": null
+      },
+      {
+        "en": "Vada Pav",
+        "hi": null
+      },
+      {
+        "en": "Gulab Jamun",
+        "hi": null
+      },
+      {
+        "en": "Chole Bhature",
+        "hi": null
+      },
+      {
+        "en": "Paneer Tikka",
+        "hi": null
+      },
+      {
+        "en": "Jalebi",
+        "hi": null
+      },
+      {
+        "en": "Dal Makhani",
+        "hi": null
+      },
+      {
+        "en": "Naan",
+        "hi": null
+      },
+      {
+        "en": "Rasgulla",
+        "hi": null
+      },
+      {
+        "en": "Pav Bhaji",
+        "hi": null
+      },
+      {
+        "en": "Masala Chai",
+        "hi": null
+      },
+      {
+        "en": "Lassi",
+        "hi": null
+      },
+      {
+        "en": "Tandoori Chicken",
+        "hi": null
+      },
+      {
+        "en": "Pakora",
+        "hi": null
+      },
+      {
+        "en": "Aloo Paratha",
+        "hi": null
+      },
+      {
+        "en": "Rajma Chawal",
+        "hi": null
+      },
+      {
+        "en": "Kheer",
+        "hi": null
+      },
+      {
+        "en": "Upma",
+        "hi": null
+      },
+      {
+        "en": "Poha",
+        "hi": null
+      },
+      {
+        "en": "Momos",
+        "hi": null
+      },
+      {
+        "en": "Kulfi",
+        "hi": null
+      },
+      {
+        "en": "Raita",
+        "hi": null
+      },
+      {
+        "en": "Papad",
+        "hi": null
+      },
+      {
+        "en": "Khichdi",
+        "hi": null
+      },
+      {
+        "en": "Laddoo",
+        "hi": null
+      }
+    ],
+    "medium": [
+      {
+        "en": "Misal Pav",
+        "hi": null
+      },
+      {
+        "en": "Dhokla",
+        "hi": null
+      },
+      {
+        "en": "Rogan Josh",
+        "hi": null
+      },
+      {
+        "en": "Malai Kofta",
+        "hi": null
+      },
+      {
+        "en": "Sabudana Khichdi",
+        "hi": null
+      },
+      {
+        "en": "Puran Poli",
+        "hi": null
+      },
+      {
+        "en": "Thepla",
+        "hi": null
+      },
+      {
+        "en": "Bhel Puri",
+        "hi": null
+      },
+      {
+        "en": "Dabeli",
+        "hi": null
+      },
+      {
+        "en": "Medu Vada",
+        "hi": null
+      },
+      {
+        "en": "Uttapam",
+        "hi": null
+      },
+      {
+        "en": "Sambar",
+        "hi": null
+      },
+      {
+        "en": "Rasam",
+        "hi": null
+      },
+      {
+        "en": "Litti Chokha",
+        "hi": null
+      },
+      {
+        "en": "Kathi Roll",
+        "hi": null
+      },
+      {
+        "en": "Nihari",
+        "hi": null
+      },
+      {
+        "en": "Haleem",
+        "hi": null
+      },
+      {
+        "en": "Gajar Ka Halwa",
+        "hi": null
+      },
+      {
+        "en": "Mysore Pak",
+        "hi": null
+      },
+      {
+        "en": "Modak",
+        "hi": null
+      },
+      {
+        "en": "Shrikhand",
+        "hi": null
+      },
+      {
+        "en": "Sev Puri",
+        "hi": null
+      },
+      {
+        "en": "Kachori",
+        "hi": null
+      },
+      {
+        "en": "Bisi Bele Bath",
+        "hi": null
+      },
+      {
+        "en": "Appam",
+        "hi": null
+      },
+      {
+        "en": "Pongal",
+        "hi": null
+      },
+      {
+        "en": "Baingan Bharta",
+        "hi": null
+      },
+      {
+        "en": "Palak Paneer",
+        "hi": null
+      },
+      {
+        "en": "Sarson Ka Saag",
+        "hi": null
+      },
+      {
+        "en": "Makki Ki Roti",
+        "hi": null
+      }
+    ],
+    "hard": [
+      {
+        "en": "Undhiyu",
+        "hi": null
+      },
+      {
+        "en": "Thalipeeth",
+        "hi": null
+      },
+      {
+        "en": "Kosha Mangsho",
+        "hi": null
+      },
+      {
+        "en": "Chingri Malai Curry",
+        "hi": null
+      },
+      {
+        "en": "Galouti Kebab",
+        "hi": null
+      },
+      {
+        "en": "Avial",
+        "hi": null
+      },
+      {
+        "en": "Puttu",
+        "hi": null
+      },
+      {
+        "en": "Sorpotel",
+        "hi": null
+      },
+      {
+        "en": "Bebinca",
+        "hi": null
+      },
+      {
+        "en": "Dal Baati Churma",
+        "hi": null
+      },
+      {
+        "en": "Ghevar",
+        "hi": null
+      },
+      {
+        "en": "Patra",
+        "hi": null
+      },
+      {
+        "en": "Mishti Doi",
+        "hi": null
+      },
+      {
+        "en": "Sandesh",
+        "hi": null
+      },
+      {
+        "en": "Shukto",
+        "hi": null
+      },
+      {
+        "en": "Khandvi",
+        "hi": null
+      },
+      {
+        "en": "Pesarattu",
+        "hi": null
+      },
+      {
+        "en": "Kozhukattai",
+        "hi": null
+      },
+      {
+        "en": "Goan Fish Curry",
+        "hi": null
+      },
+      {
+        "en": "Xacuti",
+        "hi": null
+      },
+      {
+        "en": "Laal Maas",
+        "hi": null
+      },
+      {
+        "en": "Gatte Ki Sabzi",
+        "hi": null
+      },
+      {
+        "en": "Chettinad Chicken",
+        "hi": null
+      },
+      {
+        "en": "Thukpa",
+        "hi": null
+      },
+      {
+        "en": "Kadhi Pakora",
+        "hi": null
+      },
+      {
+        "en": "Bombil Fry",
+        "hi": null
+      },
+      {
+        "en": "Sol Kadhi",
+        "hi": null
+      },
+      {
+        "en": "Bhakarwadi",
+        "hi": null
+      },
+      {
+        "en": "Aamras",
+        "hi": null
+      },
+      {
+        "en": "Agra Petha",
+        "hi": null
+      }
+    ]
+  }
+}

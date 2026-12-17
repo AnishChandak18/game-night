@@ -1,0 +1,372 @@
+{
+  "id": "people",
+  "label": "Famous people",
+  "words": {
+    "easy": [
+      {
+        "en": "Shah Rukh Khan",
+        "hi": null
+      },
+      {
+        "en": "Amitabh Bachchan",
+        "hi": null
+      },
+      {
+        "en": "Sachin Tendulkar",
+        "hi": null
+      },
+      {
+        "en": "Virat Kohli",
+        "hi": null
+      },
+      {
+        "en": "MS Dhoni",
+        "hi": null
+      },
+      {
+        "en": "Mahatma Gandhi",
+        "hi": null
+      },
+      {
+        "en": "Albert Einstein",
+        "hi": null
+      },
+      {
+        "en": "Cristiano Ronaldo",
+        "hi": null
+      },
+      {
+        "en": "Lionel Messi",
+        "hi": null
+      },
+      {
+        "en": "Taylor Swift",
+        "hi": null
+      },
+      {
+        "en": "Michael Jackson",
+        "hi": null
+      },
+      {
+        "en": "Salman Khan",
+        "hi": null
+      },
+      {
+        "en": "Priyanka Chopra",
+        "hi": null
+      },
+      {
+        "en": "A. R. Rahman",
+        "hi": null
+      },
+      {
+        "en": "Lata Mangeshkar",
+        "hi": null
+      },
+      {
+        "en": "Elon Musk",
+        "hi": null
+      },
+      {
+        "en": "Barack Obama",
+        "hi": null
+      },
+      {
+        "en": "Mother Teresa",
+        "hi": null
+      },
+      {
+        "en": "APJ Abdul Kalam",
+        "hi": null
+      },
+      {
+        "en": "Aamir Khan",
+        "hi": null
+      },
+      {
+        "en": "Deepika Padukone",
+        "hi": null
+      },
+      {
+        "en": "Usain Bolt",
+        "hi": null
+      },
+      {
+        "en": "Rohit Sharma",
+        "hi": null
+      },
+      {
+        "en": "Ratan Tata",
+        "hi": null
+      },
+      {
+        "en": "Charlie Chaplin",
+        "hi": null
+      },
+      {
+        "en": "Bill Gates",
+        "hi": null
+      },
+      {
+        "en": "Shakira",
+        "hi": null
+      },
+      {
+        "en": "Alia Bhatt",
+        "hi": null
+      },
+      {
+        "en": "Akshay Kumar",
+        "hi": null
+      },
+      {
+        "en": "Hrithik Roshan",
+        "hi": null
+      }
+    ],
+    "medium": [
+      {
+        "en": "Arijit Singh",
+        "hi": null
+      },
+      {
+        "en": "Kapil Dev",
+        "hi": null
+      },
+      {
+        "en": "Sunil Gavaskar",
+        "hi": null
+      },
+      {
+        "en": "Rajinikanth",
+        "hi": null
+      },
+      {
+        "en": "Kishore Kumar",
+        "hi": null
+      },
+      {
+        "en": "Neeraj Chopra",
+        "hi": null
+      },
+      {
+        "en": "PV Sindhu",
+        "hi": null
+      },
+      {
+        "en": "Mary Kom",
+        "hi": null
+      },
+      {
+        "en": "Sundar Pichai",
+        "hi": null
+      },
+      {
+        "en": "Steve Jobs",
+        "hi": null
+      },
+      {
+        "en": "Mark Zuckerberg",
+        "hi": null
+      },
+      {
+        "en": "Oprah Winfrey",
+        "hi": null
+      },
+      {
+        "en": "Roger Federer",
+        "hi": null
+      },
+      {
+        "en": "Serena Williams",
+        "hi": null
+      },
+      {
+        "en": "Leonardo DiCaprio",
+        "hi": null
+      },
+      {
+        "en": "Tom Cruise",
+        "hi": null
+      },
+      {
+        "en": "Rihanna",
+        "hi": null
+      },
+      {
+        "en": "Diljit Dosanjh",
+        "hi": null
+      },
+      {
+        "en": "Kalpana Chawla",
+        "hi": null
+      },
+      {
+        "en": "Swami Vivekananda",
+        "hi": null
+      },
+      {
+        "en": "Bhagat Singh",
+        "hi": null
+      },
+      {
+        "en": "Subhas Chandra Bose",
+        "hi": null
+      },
+      {
+        "en": "B. R. Ambedkar",
+        "hi": null
+      },
+      {
+        "en": "Isaac Newton",
+        "hi": null
+      },
+      {
+        "en": "Leonardo da Vinci",
+        "hi": null
+      },
+      {
+        "en": "William Shakespeare",
+        "hi": null
+      },
+      {
+        "en": "Freddie Mercury",
+        "hi": null
+      },
+      {
+        "en": "Michael Jordan",
+        "hi": null
+      },
+      {
+        "en": "Kylian Mbappé",
+        "hi": null
+      },
+      {
+        "en": "Madhuri Dixit",
+        "hi": null
+      }
+    ],
+    "hard": [
+      {
+        "en": "Satyajit Ray",
+        "hi": null
+      },
+      {
+        "en": "Homi J. Bhabha",
+        "hi": null
+      },
+      {
+        "en": "Srinivasa Ramanujan",
+        "hi": null
+      },
+      {
+        "en": "C. V. Raman",
+        "hi": null
+      },
+      {
+        "en": "Rabindranath Tagore",
+        "hi": null
+      },
+      {
+        "en": "Milkha Singh",
+        "hi": null
+      },
+      {
+        "en": "Dhyan Chand",
+        "hi": null
+      },
+      {
+        "en": "Zakir Hussain",
+        "hi": null
+      },
+      {
+        "en": "Ravi Shankar",
+        "hi": null
+      },
+      {
+        "en": "Gulzar",
+        "hi": null
+      },
+      {
+        "en": "Javed Akhtar",
+        "hi": null
+      },
+      {
+        "en": "Sudha Murty",
+        "hi": null
+      },
+      {
+        "en": "Viswanathan Anand",
+        "hi": null
+      },
+      {
+        "en": "Saina Nehwal",
+        "hi": null
+      },
+      {
+        "en": "Nikola Tesla",
+        "hi": null
+      },
+      {
+        "en": "Marie Curie",
+        "hi": null
+      },
+      {
+        "en": "Frida Kahlo",
+        "hi": null
+      },
+      {
+        "en": "Nelson Mandela",
+        "hi": null
+      },
+      {
+        "en": "Malala Yousafzai",
+        "hi": null
+      },
+      {
+        "en": "Stephen Hawking",
+        "hi": null
+      },
+      {
+        "en": "Pelé",
+        "hi": null
+      },
+      {
+        "en": "Muhammad Ali",
+        "hi": null
+      },
+      {
+        "en": "Bob Marley",
+        "hi": null
+      },
+      {
+        "en": "Elvis Presley",
+        "hi": null
+      },
+      {
+        "en": "Verghese Kurien",
+        "hi": null
+      },
+      {
+        "en": "Rakesh Sharma",
+        "hi": null
+      },
+      {
+        "en": "Jagadish Chandra Bose",
+        "hi": null
+      },
+      {
+        "en": "Bismillah Khan",
+        "hi": null
+      },
+      {
+        "en": "M. S. Subbulakshmi",
+        "hi": null
+      },
+      {
+        "en": "Madhubala",
+        "hi": null
+      }
+    ]
+  }
+}

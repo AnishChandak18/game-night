@@ -1,0 +1,412 @@
+{
+  "id": "bollywood",
+  "label": "Bollywood",
+  "words": {
+    "easy": [
+      {
+        "en": "Sholay",
+        "hi": null
+      },
+      {
+        "en": "Dilwale Dulhania Le Jayenge",
+        "hi": null
+      },
+      {
+        "en": "3 Idiots",
+        "hi": null
+      },
+      {
+        "en": "Lagaan",
+        "hi": null
+      },
+      {
+        "en": "Kuch Kuch Hota Hai",
+        "hi": null
+      },
+      {
+        "en": "Dangal",
+        "hi": null
+      },
+      {
+        "en": "PK",
+        "hi": null
+      },
+      {
+        "en": "Kabhi Khushi Kabhie Gham",
+        "hi": null
+      },
+      {
+        "en": "Bajrangi Bhaijaan",
+        "hi": null
+      },
+      {
+        "en": "Om Shanti Om",
+        "hi": null
+      },
+      {
+        "en": "Dhoom",
+        "hi": null
+      },
+      {
+        "en": "Zindagi Na Milegi Dobara",
+        "hi": null
+      },
+      {
+        "en": "Chak De! India",
+        "hi": null
+      },
+      {
+        "en": "Munna Bhai M.B.B.S.",
+        "hi": null
+      },
+      {
+        "en": "Hera Pheri",
+        "hi": null
+      },
+      {
+        "en": "Jab We Met",
+        "hi": null
+      },
+      {
+        "en": "Taare Zameen Par",
+        "hi": null
+      },
+      {
+        "en": "Yeh Jawaani Hai Deewani",
+        "hi": null
+      },
+      {
+        "en": "Kal Ho Naa Ho",
+        "hi": null
+      },
+      {
+        "en": "Mughal-e-Azam",
+        "hi": null
+      },
+      {
+        "en": "Gully Boy",
+        "hi": null
+      },
+      {
+        "en": "Jawan",
+        "hi": null
+      },
+      {
+        "en": "Pathaan",
+        "hi": null
+      },
+      {
+        "en": "Animal",
+        "hi": null
+      },
+      {
+        "en": "Stree",
+        "hi": null
+      },
+      {
+        "en": "Andhadhun",
+        "hi": null
+      },
+      {
+        "en": "Queen",
+        "hi": null
+      },
+      {
+        "en": "Rang De Basanti",
+        "hi": null
+      },
+      {
+        "en": "Krrish",
+        "hi": null
+      },
+      {
+        "en": "Golmaal",
+        "hi": null
+      },
+      {
+        "en": "Don",
+        "hi": null
+      },
+      {
+        "en": "Devdas",
+        "hi": null
+      },
+      {
+        "en": "Chennai Express",
+        "hi": null
+      },
+      {
+        "en": "Sultan",
+        "hi": null
+      },
+      {
+        "en": "Mr. India",
+        "hi": null
+      },
+      {
+        "en": "Andaz Apna Apna",
+        "hi": null
+      }
+    ],
+    "medium": [
+      {
+        "en": "Swades",
+        "hi": null
+      },
+      {
+        "en": "Dil Chahta Hai",
+        "hi": null
+      },
+      {
+        "en": "Barfi!",
+        "hi": null
+      },
+      {
+        "en": "Kahaani",
+        "hi": null
+      },
+      {
+        "en": "Tanu Weds Manu",
+        "hi": null
+      },
+      {
+        "en": "Rockstar",
+        "hi": null
+      },
+      {
+        "en": "Bhaag Milkha Bhaag",
+        "hi": null
+      },
+      {
+        "en": "Piku",
+        "hi": null
+      },
+      {
+        "en": "Badhaai Ho",
+        "hi": null
+      },
+      {
+        "en": "Uri: The Surgical Strike",
+        "hi": null
+      },
+      {
+        "en": "Padmaavat",
+        "hi": null
+      },
+      {
+        "en": "Bajirao Mastani",
+        "hi": null
+      },
+      {
+        "en": "Wake Up Sid",
+        "hi": null
+      },
+      {
+        "en": "Dil Se",
+        "hi": null
+      },
+      {
+        "en": "Kabir Singh",
+        "hi": null
+      },
+      {
+        "en": "Ghajini",
+        "hi": null
+      },
+      {
+        "en": "Raazi",
+        "hi": null
+      },
+      {
+        "en": "Tumbbad",
+        "hi": null
+      },
+      {
+        "en": "Kai Po Che!",
+        "hi": null
+      },
+      {
+        "en": "English Vinglish",
+        "hi": null
+      },
+      {
+        "en": "Gangs of Wasseypur",
+        "hi": null
+      },
+      {
+        "en": "Delhi Belly",
+        "hi": null
+      },
+      {
+        "en": "Haider",
+        "hi": null
+      },
+      {
+        "en": "Article 15",
+        "hi": null
+      },
+      {
+        "en": "Drishyam",
+        "hi": null
+      },
+      {
+        "en": "Shershaah",
+        "hi": null
+      },
+      {
+        "en": "12th Fail",
+        "hi": null
+      },
+      {
+        "en": "Laapataa Ladies",
+        "hi": null
+      },
+      {
+        "en": "Dunki",
+        "hi": null
+      },
+      {
+        "en": "Rocky Aur Rani Kii Prem Kahaani",
+        "hi": null
+      },
+      {
+        "en": "Rehnaa Hai Terre Dil Mein",
+        "hi": null
+      },
+      {
+        "en": "Hum Aapke Hain Koun..!",
+        "hi": null
+      },
+      {
+        "en": "Amar Akbar Anthony",
+        "hi": null
+      },
+      {
+        "en": "Deewaar",
+        "hi": null
+      }
+    ],
+    "hard": [
+      {
+        "en": "Pyaasa",
+        "hi": null
+      },
+      {
+        "en": "Mother India",
+        "hi": null
+      },
+      {
+        "en": "Guide",
+        "hi": null
+      },
+      {
+        "en": "Anand",
+        "hi": null
+      },
+      {
+        "en": "Chupke Chupke",
+        "hi": null
+      },
+      {
+        "en": "Jaane Bhi Do Yaaro",
+        "hi": null
+      },
+      {
+        "en": "Masoom",
+        "hi": null
+      },
+      {
+        "en": "Arth",
+        "hi": null
+      },
+      {
+        "en": "Ijaazat",
+        "hi": null
+      },
+      {
+        "en": "Satya",
+        "hi": null
+      },
+      {
+        "en": "Dor",
+        "hi": null
+      },
+      {
+        "en": "Udaan",
+        "hi": null
+      },
+      {
+        "en": "Lootera",
+        "hi": null
+      },
+      {
+        "en": "Masaan",
+        "hi": null
+      },
+      {
+        "en": "The Lunchbox",
+        "hi": null
+      },
+      {
+        "en": "Newton",
+        "hi": null
+      },
+      {
+        "en": "Paan Singh Tomar",
+        "hi": null
+      },
+      {
+        "en": "Oye Lucky! Lucky Oye!",
+        "hi": null
+      },
+      {
+        "en": "Bawarchi",
+        "hi": null
+      },
+      {
+        "en": "Chashme Buddoor",
+        "hi": null
+      },
+      {
+        "en": "Khosla Ka Ghosla!",
+        "hi": null
+      },
+      {
+        "en": "Maqbool",
+        "hi": null
+      },
+      {
+        "en": "Black Friday",
+        "hi": null
+      },
+      {
+        "en": "Iqbal",
+        "hi": null
+      },
+      {
+        "en": "Shree 420",
+        "hi": null
+      },
+      {
+        "en": "Padosan",
+        "hi": null
+      },
+      {
+        "en": "Pakeezah",
+        "hi": null
+      },
+      {
+        "en": "Kaagaz Ke Phool",
+        "hi": null
+      },
+      {
+        "en": "Do Bigha Zamin",
+        "hi": null
+      },
+      {
+        "en": "Sadma",
+        "hi": null
+      }
+    ]
+  }
+}
