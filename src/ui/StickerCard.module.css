@@ -1,0 +1,19 @@
+.card {
+  position: relative;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  color: var(--ink);
+}
+
+.hero {
+  border: var(--border-hero);
+  border-radius: var(--radius-hero);
+}
+
+.dashed {
+  border-style: dashed;
+}
+
+.padded {
+  padding: 14px;
+}

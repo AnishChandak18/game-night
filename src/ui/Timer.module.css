@@ -1,0 +1,31 @@
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 18px;
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.digits {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.low {
+  background: var(--red);
+  color: var(--white);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.08);
+  }
+}
