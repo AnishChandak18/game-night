@@ -2,6 +2,8 @@
 
 The gate from CLAUDE.md: **installs and plays offline on one Android phone and one iPhone.**
 
+**Result: passed on 18 December 2026.** Every item below passed on one Android phone and one iPhone, using the build from commit `aa120e4` served over a Cloudflare quick tunnel.
+
 Everything below was checked in a desktop browser except the items marked **phone only**. A desktop has no motion sensor, cannot be installed the same way, and cannot test iOS permission prompts, so those need a real device.
 
 ## Before you start
