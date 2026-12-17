@@ -9,6 +9,7 @@ import { cx } from "../ui/cx.ts";
 import { Icon } from "../ui/Icon.tsx";
 import { IconLink } from "../ui/IconButton.tsx";
 import { StickerCard } from "../ui/StickerCard.tsx";
+import { AppNotices } from "./AppNotices.tsx";
 import { Awning, CharadesArt, ForeheadArt, ImposterArt, MafiaArt } from "./GameArt.tsx";
 import styles from "./Home.module.css";
 
@@ -162,6 +163,7 @@ export function Home() {
         </p>
       )}
 
+      <AppNotices />
       <CrewPill />
       <FeaturedMafia />
 

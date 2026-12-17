@@ -41,7 +41,7 @@ describe("Home", () => {
         colour: (["yellow", "teal", "violet", "pink"] as const)[index % 4] ?? "yellow",
       })),
     });
-    await saveSettings({ activeCrewId: "squad", soundOn: true, vibrationOn: true });
+    await saveSettings({ activeCrewId: "squad", soundOn: true, vibrationOn: true, installHintDismissed: false });
 
     renderHome();
 

@@ -15,5 +15,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["vite.config.ts", "eslint.config.js", "src/core/appInfo.ts"]
+  "include": ["vite.config.ts", "pwa-assets.config.ts", "eslint.config.js", "src/core/appInfo.ts"]
 }

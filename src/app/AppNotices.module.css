@@ -1,0 +1,43 @@
+.notice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px 12px 14px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: var(--border);
+  border-radius: 12px;
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.title {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.inlineIcon {
+  display: inline-block;
+  vertical-align: -3px;
+  margin: 0 2px;
+}
+
+.action {
+  min-height: 48px;
+  padding: 0 16px;
+  font-size: 17px;
+}
