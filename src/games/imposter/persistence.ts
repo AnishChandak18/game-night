@@ -1,19 +1,12 @@
 import { restoreClock } from "../../core/discussionClock.ts";
 import { isRecord } from "../../core/isRecord.ts";
+import { savedCount, savedStrings } from "../../core/savedValues.ts";
 import { restoreUsed } from "../../core/usedItems.ts";
 import { deckById } from "../../decks/index.ts";
 import { pairById } from "../../decks/questionPairs.ts";
 import { difficultyChoices } from "../../decks/wordPool.ts";
 import { initialImposterState, phases, type ImposterConfig, type ImposterState } from "./machine.ts";
 import { discussionChoices, modeChoices } from "./rules.ts";
-
-function strings(value: unknown): string[] {
-  return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
-}
-
-function count(value: unknown): number {
-  return typeof value === "number" && Number.isInteger(value) && value >= 0 ? value : 0;
-}
 
 function restoreConfig(saved: Record<string, unknown>): ImposterConfig {
   const defaults = initialImposterState.config;
@@ -22,7 +15,7 @@ function restoreConfig(saved: Record<string, unknown>): ImposterConfig {
     deckId: typeof saved.deckId === "string" && deckById(saved.deckId) ? saved.deckId : defaults.deckId,
     difficulty: difficultyChoices.find((choice) => choice.value === saved.difficulty)?.value ?? defaults.difficulty,
     seconds: discussionChoices.find((seconds) => seconds === saved.seconds) ?? defaults.seconds,
-    sittingOutIds: strings(saved.sittingOutIds),
+    sittingOutIds: savedStrings(saved.sittingOutIds),
   };
 }
 
@@ -32,16 +25,16 @@ export function restoreImposterState(saved: unknown): ImposterState {
   const atSetup: ImposterState = {
     ...initialImposterState,
     config,
-    dealCount: count(saved.dealCount),
+    dealCount: savedCount(saved.dealCount),
     used: restoreUsed(saved.used),
   };
 
   const phase = phases.find((candidate) => candidate === saved.phase) ?? "setup";
-  const playerIds = strings(saved.playerIds);
+  const playerIds = savedStrings(saved.playerIds);
   const imposterId = playerIds.find((id) => id === saved.imposterId);
   const prompt = typeof saved.prompt === "string" ? saved.prompt : null;
-  const speakingOrder = strings(saved.speakingOrder);
-  const passIndex = count(saved.passIndex);
+  const speakingOrder = savedStrings(saved.speakingOrder);
+  const passIndex = savedCount(saved.passIndex);
   const clock = restoreClock(saved.clock);
   const answers: Record<string, string> = {};
   if (isRecord(saved.answers)) {
@@ -64,7 +57,7 @@ export function restoreImposterState(saved: unknown): ImposterState {
   return {
     ...atSetup,
     phase,
-    round: Math.max(1, count(saved.round)),
+    round: Math.max(1, savedCount(saved.round)),
     playerIds,
     passIndex,
     imposterId,

@@ -1,5 +1,5 @@
 .picker {
-  --tile-outline: var(--paper);
+  --tile-outline: var(--vote-outline, var(--paper));
 
   flex: 1;
   display: flex;

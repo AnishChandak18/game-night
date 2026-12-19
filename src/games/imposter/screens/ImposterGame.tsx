@@ -4,6 +4,7 @@ import { useGameNight } from "../../../core/gameNightContext.ts";
 import { vibrate, vibrationPatterns } from "../../../core/haptics.ts";
 import type { Player } from "../../../core/players.ts";
 import { randomSeed } from "../../../core/random.ts";
+import { seatedPlayers } from "../../../core/seating.ts";
 import { useSavedGame } from "../../../core/useSavedGame.ts";
 import { holdScreenAwake } from "../../../core/wakeLock.ts";
 import { pairById } from "../../../decks/questionPairs.ts";
@@ -22,10 +23,6 @@ import { AnswersBoard, CluesScreen, DiscussScreen, GatherScreen, GuessScreen, Vo
 import { SetupScreen } from "./SetupScreen.tsx";
 
 type Confirming = "skip" | "quit" | null;
-
-function seatedPlayers(ids: readonly string[], crew: readonly Player[]): Player[] {
-  return ids.flatMap((id) => crew.find((player) => player.id === id) ?? []);
-}
 
 export function ImposterGame() {
   const { activeCrew, settings, recordRound } = useGameNight();

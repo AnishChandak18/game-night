@@ -8,6 +8,10 @@ export function playersIn<Person extends { id: string }>(
   return players.filter((player) => !sittingOutIds.includes(player.id));
 }
 
+export function seatedPlayers<Person extends { id: string }>(ids: readonly string[], crew: readonly Person[]): Person[] {
+  return ids.flatMap((id) => crew.find((player) => player.id === id) ?? []);
+}
+
 export function toggleSittingOut(sittingOutIds: readonly string[], playerId: string): string[] {
   return sittingOutIds.includes(playerId)
     ? sittingOutIds.filter((id) => id !== playerId)

@@ -6,28 +6,39 @@ import { PlayerTile, TileGrid, type TilePerson } from "./PlayerTile.tsx";
 import styles from "./VotePicker.module.css";
 
 interface VotePickerProps {
+  label?: string;
   candidates: readonly TilePerson[];
   noneLabel?: string;
   confirmLabel: (name: string) => string;
   confirmVariant?: ButtonVariant;
+  dark?: boolean;
   onConfirm: (playerId: string | null) => void;
 }
 
 const NOBODY = "nobody";
 
-export function VotePicker({ candidates, noneLabel, confirmLabel, confirmVariant, onConfirm }: VotePickerProps) {
+export function VotePicker({
+  label = "Who has the most votes?",
+  candidates,
+  noneLabel,
+  confirmLabel,
+  confirmVariant,
+  dark = false,
+  onConfirm,
+}: VotePickerProps) {
   const [choice, setChoice] = useState<string | null>(null);
   const chosen = candidates.find((candidate) => candidate.id === choice);
   const choseNobody = noneLabel !== undefined && choice === NOBODY;
 
   return (
     <div className={styles.picker}>
-      <TileGrid label="Who has the most votes?">
+      <TileGrid label={label}>
         {candidates.map((candidate) => (
           <PlayerTile
             key={candidate.id}
             person={candidate}
             pressed={candidate.id === choice}
+            dark={dark}
             onClick={() => {
               setChoice(candidate.id);
             }}

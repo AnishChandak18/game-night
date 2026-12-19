@@ -15,16 +15,17 @@ interface PlayerTileProps {
   person: TilePerson;
   pressed: boolean;
   muted?: boolean;
+  dark?: boolean;
   onClick: () => void;
 }
 
-export function PlayerTile({ person, pressed, muted = false, onClick }: PlayerTileProps) {
+export function PlayerTile({ person, pressed, muted = false, dark = false, onClick }: PlayerTileProps) {
   return (
     <button
       type="button"
       aria-pressed={pressed}
-      className={cx(styles.tile, pressed && styles.pressed, muted && styles.muted)}
-      style={{ background: muted ? "transparent" : cssColour(person.colour) }}
+      className={cx(styles.tile, pressed && styles.pressed, muted && styles.muted, dark && styles.dark)}
+      style={dark ? { borderColor: cssColour(person.colour) } : { background: muted ? "transparent" : cssColour(person.colour) }}
       onClick={onClick}
     >
       {pressed && (
@@ -32,7 +33,7 @@ export function PlayerTile({ person, pressed, muted = false, onClick }: PlayerTi
           <Icon name="check" size={16} strokeWidth={2.8} />
         </span>
       )}
-      <Avatar name={person.name} colour="paper" size="lg" decorative />
+      <Avatar name={person.name} colour={dark ? person.colour : "paper"} size="lg" decorative />
       <span className={styles.name}>{person.name}</span>
     </button>
   );
