@@ -1,12 +1,13 @@
 import type { Crew } from "../../../core/crews.ts";
 import type { PlayerStats } from "../../../core/stats.ts";
 import { decks } from "../../../decks/index.ts";
+import { difficultyChoices } from "../../../decks/wordPool.ts";
 import { Avatar } from "../../../ui/Avatar.tsx";
 import { Button, ButtonLink } from "../../../ui/Button.tsx";
 import { ChipGroup } from "../../../ui/Chip.tsx";
 import { IconLink } from "../../../ui/IconButton.tsx";
 import type { ForeheadConfig } from "../machine.ts";
-import { difficultyChoices, timerChoices } from "../rules.ts";
+import { timerChoices } from "../rules.ts";
 import styles from "./Forehead.module.css";
 
 interface SetupScreenProps {

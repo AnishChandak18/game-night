@@ -1,12 +1,10 @@
+import { seededShuffle } from "../../core/random.ts";
+import { poolFor, usedKey, type DifficultyChoice } from "../../decks/wordPool.ts";
 import {
   ANSWER_LOCKOUT_MS,
   COUNTDOWN_FROM,
   COUNTDOWN_STEP_MS,
-  poolFor,
-  seededShuffle,
   TIME_UP_HOLD_MS,
-  usedKey,
-  type DifficultyChoice,
   type TimerSeconds,
 } from "./rules.ts";
 

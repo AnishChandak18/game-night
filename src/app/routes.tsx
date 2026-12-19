@@ -1,6 +1,7 @@
 import { Navigate, type RouteObject } from "react-router";
 import { Crew } from "./Crew.tsx";
 import { ForeheadGame } from "../games/forehead/screens/ForeheadGame.tsx";
+import { ImposterGame } from "../games/imposter/screens/ImposterGame.tsx";
 import { Home } from "./Home.tsx";
 import { Settings } from "./Settings.tsx";
 
@@ -18,6 +19,7 @@ export const routes: RouteObject[] = [
   { path: "/crew", element: <Crew /> },
   { path: "/settings", element: <Settings /> },
   { path: "/play/forehead", element: <ForeheadGame /> },
+  { path: "/play/imposter", element: <ImposterGame /> },
   ...devRoutes,
   { path: "*", element: <Navigate to="/" replace /> },
 ];

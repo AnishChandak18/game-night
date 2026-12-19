@@ -37,6 +37,12 @@
   font-weight: 800;
 }
 
+.headerEnd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .progress {
   padding: 5px 12px;
   border: 2px solid var(--paper);

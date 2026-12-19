@@ -1,3 +1,4 @@
+import { poolFor } from "../../decks/wordPool.ts";
 import {
   correctCount,
   countdownValue,
@@ -8,7 +9,7 @@ import {
   type ForeheadAction,
   type ForeheadState,
 } from "./machine.ts";
-import { ANSWER_LOCKOUT_MS, COUNTDOWN_STEP_MS, poolFor, TIME_UP_HOLD_MS } from "./rules.ts";
+import { ANSWER_LOCKOUT_MS, COUNTDOWN_STEP_MS, TIME_UP_HOLD_MS } from "./rules.ts";
 
 const START = 1_000_000;
 const PLAY_AT = START + 3 * COUNTDOWN_STEP_MS;

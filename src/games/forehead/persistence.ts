@@ -1,7 +1,9 @@
 import { isRecord } from "../../core/isRecord.ts";
+import { restoreUsed } from "../../core/usedItems.ts";
 import { deckById } from "../../decks/index.ts";
+import { difficultyChoices } from "../../decks/wordPool.ts";
 import { foreheadReducer, initialForeheadState, type ForeheadState, type Phase } from "./machine.ts";
-import { difficultyChoices, timerChoices } from "./rules.ts";
+import { timerChoices } from "./rules.ts";
 
 const phases: readonly Phase[] = ["setup", "ready", "countdown", "play", "timeUp", "summary"];
 
@@ -16,13 +18,6 @@ export function restoreForeheadState(saved: unknown): ForeheadState {
           isRecord(result) && typeof result.word === "string" && typeof result.correct === "boolean",
       )
     : [];
-  const used: Record<string, string[]> = {};
-  if (isRecord(saved.used)) {
-    for (const [key, words] of Object.entries(saved.used)) {
-      if (Array.isArray(words)) used[key] = words.filter((word): word is string => typeof word === "string");
-    }
-  }
-
   return {
     ...initialForeheadState,
     config: {
@@ -36,7 +31,7 @@ export function restoreForeheadState(saved: unknown): ForeheadState {
     endsAt: typeof saved.endsAt === "number" ? saved.endsAt : null,
     word: typeof saved.word === "string" ? saved.word : null,
     results,
-    used,
+    used: restoreUsed(saved.used),
   };
 }
 

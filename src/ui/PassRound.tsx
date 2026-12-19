@@ -8,7 +8,10 @@ interface PassRoundProps<Person extends TilePerson> {
   index: number;
   gameName: string;
   accent: SurfaceColour;
-  lastDoneLabel: string;
+  doneLabel?: string;
+  lastDoneLabel?: string;
+  headerAction?: ReactNode;
+  secondaryAction?: ReactNode;
   renderSecret: (player: Person) => ReactNode;
   onDone: () => void;
 }
@@ -18,7 +21,10 @@ export function PassRound<Person extends TilePerson>({
   index,
   gameName,
   accent,
-  lastDoneLabel,
+  doneLabel = "Done, pass it on",
+  lastDoneLabel = doneLabel,
+  headerAction,
+  secondaryAction,
   renderSecret,
   onDone,
 }: PassRoundProps<Person>) {
@@ -33,7 +39,9 @@ export function PassRound<Person extends TilePerson>({
       gameName={gameName}
       accent={accent}
       progressLabel={`${index} of ${players.length} seen`}
-      {...(isLast ? { doneLabel: lastDoneLabel } : {})}
+      doneLabel={isLast ? lastDoneLabel : doneLabel}
+      headerAction={headerAction}
+      secondaryAction={secondaryAction}
       onDone={onDone}
     >
       {renderSecret(player)}

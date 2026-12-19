@@ -1,7 +1,7 @@
 import styles from "./Button.module.css";
 import { cx } from "./cx.ts";
 
-export type ButtonVariant = "primary" | "secondary" | "dark" | "ghost" | "dashed";
+export type ButtonVariant = "primary" | "accent" | "secondary" | "dark" | "ghost" | "dashed";
 export type ButtonSize = "md" | "hero";
 
 export interface ButtonLook {

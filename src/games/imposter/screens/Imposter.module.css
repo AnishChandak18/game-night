@@ -1,0 +1,226 @@
+.round {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--violet);
+  color: var(--ink);
+}
+
+.sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  min-height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(18px + env(safe-area-inset-top)) var(--screen-pad) calc(22px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap-min);
+}
+
+.headerEnd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gameName {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.roundBadge {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bigTitle {
+  font-size: 42px;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.question {
+  font-size: 28px;
+  line-height: 1.08;
+}
+
+.cardNote {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--muted-on-paper);
+}
+
+.questionCard {
+  position: relative;
+  margin-top: 8px;
+  padding-top: 24px;
+}
+
+.cardBadge {
+  position: absolute;
+  top: -14px;
+  left: 16px;
+  border: 2px solid var(--ink);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.speaker,
+.answer {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 56px;
+  padding: 8px 14px;
+  gap: 10px;
+}
+
+.answer {
+  justify-content: space-between;
+}
+
+.longAnswer {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+}
+
+.playerName {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.speakerNumber,
+.answerText {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.longAnswer .answerText {
+  max-width: 100%;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+}
+
+.facts dt {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted-on-paper);
+}
+
+.facts dd {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 6px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.secretLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted-on-paper);
+}
+
+.secretText,
+.secretQuestion {
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.secretQuestion {
+  font-size: 22px;
+}
+
+.onInk {
+  color: var(--paper);
+}

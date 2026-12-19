@@ -14,6 +14,8 @@ interface PassScreenProps {
   doneLabel?: string;
   onReveal?: () => void;
   onDone: () => void;
+  headerAction?: ReactNode;
+  secondaryAction?: ReactNode;
   children: ReactNode;
   className?: string | undefined;
 }
@@ -29,6 +31,8 @@ export function PassScreen({
   doneLabel = "Done, pass it on",
   onReveal,
   onDone,
+  headerAction,
+  secondaryAction,
   children,
   className,
 }: PassScreenProps) {
@@ -76,7 +80,10 @@ export function PassScreen({
         <span className={styles.gameName} style={{ color: cssColour(accent === "ink" ? "paper" : accent) }}>
           {gameName}
         </span>
-        {progressLabel && <span className={styles.progress}>{progressLabel}</span>}
+        <span className={styles.headerEnd}>
+          {progressLabel && <span className={styles.progress}>{progressLabel}</span>}
+          {headerAction}
+        </span>
       </header>
 
       <div className={styles.stage}>
@@ -136,6 +143,7 @@ export function PassScreen({
         >
           {showDone ? "Hold to look again" : "Hold to open"}
         </Button>
+        {showDone && secondaryAction}
         {!showDone && <div className={styles.footnote}>Let go to seal it again</div>}
       </div>
     </section>

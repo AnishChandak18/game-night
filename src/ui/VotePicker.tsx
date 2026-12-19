@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button } from "./Button.tsx";
+import type { ButtonVariant } from "./buttonClasses.ts";
 import { Chip } from "./Chip.tsx";
 import { PlayerTile, TileGrid, type TilePerson } from "./PlayerTile.tsx";
 import styles from "./VotePicker.module.css";
@@ -8,12 +9,13 @@ interface VotePickerProps {
   candidates: readonly TilePerson[];
   noneLabel?: string;
   confirmLabel: (name: string) => string;
+  confirmVariant?: ButtonVariant;
   onConfirm: (playerId: string | null) => void;
 }
 
 const NOBODY = "nobody";
 
-export function VotePicker({ candidates, noneLabel, confirmLabel, onConfirm }: VotePickerProps) {
+export function VotePicker({ candidates, noneLabel, confirmLabel, confirmVariant, onConfirm }: VotePickerProps) {
   const [choice, setChoice] = useState<string | null>(null);
   const chosen = candidates.find((candidate) => candidate.id === choice);
   const choseNobody = noneLabel !== undefined && choice === NOBODY;
@@ -46,6 +48,7 @@ export function VotePicker({ candidates, noneLabel, confirmLabel, onConfirm }: V
       )}
       <div className={styles.spacer} />
       <Button
+        variant={confirmVariant}
         size="hero"
         fullWidth
         disabled={!chosen && !choseNobody}

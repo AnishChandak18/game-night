@@ -89,6 +89,7 @@ export function DevGallery() {
         <h2>Buttons</h2>
         <div className={styles.row}>
           <Button>Primary</Button>
+          <Button variant="accent">Accent</Button>
           <Button variant="secondary">Secondary</Button>
           <Button variant="dark">Dark</Button>
           <Button variant="ghost">Ghost</Button>

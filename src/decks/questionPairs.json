@@ -1,0 +1,722 @@
+[
+  {
+    "id": "chai-cups",
+    "kind": "number",
+    "real": {
+      "en": "How many cups of chai do you drink a day?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "How many times do you snooze your alarm in the morning?",
+      "hi": null
+    }
+  },
+  {
+    "id": "sleep-hours",
+    "kind": "number",
+    "real": {
+      "en": "How many hours do you sleep on a weeknight?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "How many hours a day are you on your phone?",
+      "hi": null
+    }
+  },
+  {
+    "id": "unread-messages",
+    "kind": "number",
+    "real": {
+      "en": "How many unread messages are on your phone right now?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "How many photos did you take last month?",
+      "hi": null
+    }
+  },
+  {
+    "id": "wedding-age",
+    "kind": "number",
+    "real": {
+      "en": "What is the best age to get married?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "What age do you feel inside?",
+      "hi": null
+    }
+  },
+  {
+    "id": "shoe-pairs",
+    "kind": "number",
+    "real": {
+      "en": "How many pairs of shoes do you own?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "How many close friends do you have?",
+      "hi": null
+    }
+  },
+  {
+    "id": "rotis",
+    "kind": "number",
+    "real": {
+      "en": "How many rotis can you eat in one sitting?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "How many samosas can you eat in one sitting?",
+      "hi": null
+    }
+  },
+  {
+    "id": "momo-price",
+    "kind": "number",
+    "real": {
+      "en": "What is a fair price in rupees for a plate of momos?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "What is a fair price in rupees for a cup of café coffee?",
+      "hi": null
+    }
+  },
+  {
+    "id": "weddings-month",
+    "kind": "number",
+    "real": {
+      "en": "How many weddings in one month is too many?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "How many holidays do you take in a year?",
+      "hi": null
+    }
+  },
+  {
+    "id": "favourite-film",
+    "kind": "number",
+    "real": {
+      "en": "How many times have you watched your favourite film?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "How many times have you moved house?",
+      "hi": null
+    }
+  },
+  {
+    "id": "no-phone-days",
+    "kind": "number",
+    "real": {
+      "en": "How many days could you go without your phone?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "How many days do you usually go without washing your hair?",
+      "hi": null
+    }
+  },
+  {
+    "id": "party-guests",
+    "kind": "number",
+    "real": {
+      "en": "How many guests make a house party too crowded?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "How many cousins do you have?",
+      "hi": null
+    }
+  },
+  {
+    "id": "cook-score",
+    "kind": "number",
+    "real": {
+      "en": "Out of 10, how good a cook are you?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Out of 10, how good a dancer are you?",
+      "hi": null
+    }
+  },
+  {
+    "id": "spice-score",
+    "kind": "number",
+    "real": {
+      "en": "Out of 10, how spicy do you like your food?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Out of 10, how much do you love winter?",
+      "hi": null
+    }
+  },
+  {
+    "id": "secret-score",
+    "kind": "number",
+    "real": {
+      "en": "Out of 10, how good are you at keeping secrets?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Out of 10, how often are you on time?",
+      "hi": null
+    }
+  },
+  {
+    "id": "battery-panic",
+    "kind": "number",
+    "real": {
+      "en": "At what battery percentage do you start to panic?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "What percentage of your wardrobe do you really wear?",
+      "hi": null
+    }
+  },
+  {
+    "id": "waiting-minutes",
+    "kind": "number",
+    "real": {
+      "en": "How many minutes can you wait for a friend before you get annoyed?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "How many minutes long is the perfect nap?",
+      "hi": null
+    }
+  },
+  {
+    "id": "tshirts",
+    "kind": "number",
+    "real": {
+      "en": "How many T-shirts do you own?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "How many apps did you open today?",
+      "hi": null
+    }
+  },
+  {
+    "id": "getting-ready",
+    "kind": "number",
+    "real": {
+      "en": "How many minutes do you take to get ready for a wedding?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "How many minutes late do you usually reach a party?",
+      "hi": null
+    }
+  },
+  {
+    "id": "rainy-evening",
+    "kind": "food",
+    "real": {
+      "en": "What do you want to eat on a rainy evening?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "What would you cook to impress a guest?",
+      "hi": null
+    }
+  },
+  {
+    "id": "street-food",
+    "kind": "food",
+    "real": {
+      "en": "What is your favourite street food?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "What could you eat every day for a month?",
+      "hi": null
+    }
+  },
+  {
+    "id": "wedding-sweet",
+    "kind": "food",
+    "real": {
+      "en": "Which sweet do you always pick at a wedding?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Which sweet would you give a new neighbour?",
+      "hi": null
+    }
+  },
+  {
+    "id": "childhood-vegetable",
+    "kind": "food",
+    "real": {
+      "en": "Which vegetable did you hate as a child?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Which vegetable do you eat most often?",
+      "hi": null
+    }
+  },
+  {
+    "id": "flight-home",
+    "kind": "food",
+    "real": {
+      "en": "What do you want to eat first after a long trip?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "What do you order when the whole family eats out?",
+      "hi": null
+    }
+  },
+  {
+    "id": "messy-fruit",
+    "kind": "food",
+    "real": {
+      "en": "Which fruit is worth the mess?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Which fruit would you take on a picnic?",
+      "hi": null
+    }
+  },
+  {
+    "id": "chai-snack",
+    "kind": "food",
+    "real": {
+      "en": "Which snack goes best with chai?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Which snack do you buy on a train journey?",
+      "hi": null
+    }
+  },
+  {
+    "id": "sunday-breakfast",
+    "kind": "food",
+    "real": {
+      "en": "What is the best Sunday breakfast?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "What was most often in your school tiffin?",
+      "hi": null
+    }
+  },
+  {
+    "id": "pizza-topping",
+    "kind": "food",
+    "real": {
+      "en": "What is the best pizza topping?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "What belongs in the perfect sandwich?",
+      "hi": null
+    }
+  },
+  {
+    "id": "hot-day-drink",
+    "kind": "food",
+    "real": {
+      "en": "What do you drink on a very hot day?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "What do you drink with a big restaurant meal?",
+      "hi": null
+    }
+  },
+  {
+    "id": "always-room",
+    "kind": "food",
+    "real": {
+      "en": "What can you eat even when you're full?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "What is the best midnight snack?",
+      "hi": null
+    }
+  },
+  {
+    "id": "family-dish",
+    "kind": "food",
+    "real": {
+      "en": "Which dish does your family make best?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Which dish is the messiest to eat?",
+      "hi": null
+    }
+  },
+  {
+    "id": "desert-island",
+    "kind": "person",
+    "real": {
+      "en": "Who here would last longest on a desert island?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Who here would win a reality show?",
+      "hi": null
+    }
+  },
+  {
+    "id": "late-wedding",
+    "kind": "person",
+    "real": {
+      "en": "Who here would be late to their own wedding?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Who here would lose their passport on a trip?",
+      "hi": null
+    }
+  },
+  {
+    "id": "call-3am",
+    "kind": "person",
+    "real": {
+      "en": "Who here would you call at 3 a.m.?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Who here would you trust with your phone password?",
+      "hi": null
+    }
+  },
+  {
+    "id": "famous",
+    "kind": "person",
+    "real": {
+      "en": "Who here is most likely to become famous?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Who here is most likely to become a politician?",
+      "hi": null
+    }
+  },
+  {
+    "id": "phone-time",
+    "kind": "person",
+    "real": {
+      "en": "Who here spends the most time on their phone?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Who here takes the longest to get ready?",
+      "hi": null
+    }
+  },
+  {
+    "id": "storyteller",
+    "kind": "person",
+    "real": {
+      "en": "Who here tells the best stories?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Who here would make the best teacher?",
+      "hi": null
+    }
+  },
+  {
+    "id": "wrong-laugh",
+    "kind": "person",
+    "real": {
+      "en": "Who here laughs at the wrong moment?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Who here cries during films?",
+      "hi": null
+    }
+  },
+  {
+    "id": "travel-partner",
+    "kind": "person",
+    "real": {
+      "en": "Who here would be the best travel partner?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Who here would you pick for your quiz team?",
+      "hi": null
+    }
+  },
+  {
+    "id": "snack-thief",
+    "kind": "person",
+    "real": {
+      "en": "Who here finishes everyone's snacks?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Who here orders too much at a restaurant?",
+      "hi": null
+    }
+  },
+  {
+    "id": "film-villain",
+    "kind": "person",
+    "real": {
+      "en": "Who here would play the best film villain?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Who here would make the best detective?",
+      "hi": null
+    }
+  },
+  {
+    "id": "five-dogs",
+    "kind": "person",
+    "real": {
+      "en": "Who here would adopt five dogs?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Who here would leave the city to live on a farm?",
+      "hi": null
+    }
+  },
+  {
+    "id": "biopic-actor",
+    "kind": "person",
+    "real": {
+      "en": "Which actor should play you in a film?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Which actor would you invite to dinner?",
+      "hi": null
+    }
+  },
+  {
+    "id": "weekend-friends",
+    "kind": "place",
+    "real": {
+      "en": "Where would you go for a weekend with friends?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Where would you go for a honeymoon?",
+      "hi": null
+    }
+  },
+  {
+    "id": "food-city",
+    "kind": "place",
+    "real": {
+      "en": "Which Indian city has the best food?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Which Indian city would you most like to live in?",
+      "hi": null
+    }
+  },
+  {
+    "id": "next-country",
+    "kind": "place",
+    "real": {
+      "en": "Which country do you want to visit next?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Which country has the best food after India?",
+      "hi": null
+    }
+  },
+  {
+    "id": "home-spot",
+    "kind": "place",
+    "real": {
+      "en": "Where at home do you spend the most time?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Where at home do you lose things most often?",
+      "hi": null
+    }
+  },
+  {
+    "id": "hide-and-seek",
+    "kind": "place",
+    "real": {
+      "en": "Where at home would you hide in hide-and-seek?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Where at home would you keep secret snacks?",
+      "hi": null
+    }
+  },
+  {
+    "id": "too-crowded",
+    "kind": "place",
+    "real": {
+      "en": "Which kind of place is always too crowded?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Where do you hate waiting the most?",
+      "hi": null
+    }
+  },
+  {
+    "id": "see-once",
+    "kind": "place",
+    "real": {
+      "en": "Which place in India should everyone see once?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Which place in India has the best weather?",
+      "hi": null
+    }
+  },
+  {
+    "id": "think-best",
+    "kind": "place",
+    "real": {
+      "en": "Where do you do your best thinking?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Where do you go to take a private phone call?",
+      "hi": null
+    }
+  },
+  {
+    "id": "long-chat",
+    "kind": "place",
+    "real": {
+      "en": "Where do you meet a friend for a long chat?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Where do you like to go on a rainy day?",
+      "hi": null
+    }
+  },
+  {
+    "id": "second-home",
+    "kind": "place",
+    "real": {
+      "en": "Where would you buy a second home?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Where would you escape from everyone for a week?",
+      "hi": null
+    }
+  },
+  {
+    "id": "pack-first",
+    "kind": "thing",
+    "real": {
+      "en": "What do you pack first for a trip?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "What do you always forget to pack?",
+      "hi": null
+    }
+  },
+  {
+    "id": "after-waking",
+    "kind": "thing",
+    "real": {
+      "en": "What is the first thing you do after waking up?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "What is the last thing you do before sleeping?",
+      "hi": null
+    }
+  },
+  {
+    "id": "wedding-gift",
+    "kind": "thing",
+    "real": {
+      "en": "What is a good wedding gift?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "What is a good housewarming gift?",
+      "hi": null
+    }
+  },
+  {
+    "id": "worst-chore",
+    "kind": "thing",
+    "real": {
+      "en": "Which household chore is the worst?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Which household chore is oddly relaxing?",
+      "hi": null
+    }
+  },
+  {
+    "id": "be-an-animal",
+    "kind": "thing",
+    "real": {
+      "en": "Which animal would you like to be for a day?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Which animal would you never want to meet?",
+      "hi": null
+    }
+  },
+  {
+    "id": "watch-sport",
+    "kind": "thing",
+    "real": {
+      "en": "Which sport is the most fun to watch?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Which sport would you be terrible at?",
+      "hi": null
+    }
+  },
+  {
+    "id": "lottery-buy",
+    "kind": "thing",
+    "real": {
+      "en": "What would you buy first if you won the lottery?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "What are you saving up for?",
+      "hi": null
+    }
+  },
+  {
+    "id": "superpower",
+    "kind": "thing",
+    "real": {
+      "en": "Which superpower would you choose?",
+      "hi": null
+    },
+    "imposter": {
+      "en": "Which superpower would cause the most trouble?",
+      "hi": null
+    }
+  }
+]

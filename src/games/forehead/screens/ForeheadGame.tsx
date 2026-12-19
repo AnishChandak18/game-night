@@ -3,11 +3,13 @@ import { sounds, unlockAudio } from "../../../core/audio.ts";
 import { exitFullscreen, enterLandscapeFullscreen } from "../../../core/fullscreen.ts";
 import { useGameNight } from "../../../core/gameNightContext.ts";
 import { vibrate, vibrationPatterns } from "../../../core/haptics.ts";
+import { randomSeed } from "../../../core/random.ts";
 import { createTiltDetector, listenToElevation, requestTiltPermission } from "../../../core/tilt.ts";
 import { useMediaQuery } from "../../../core/useMediaQuery.ts";
 import { useSavedGame } from "../../../core/useSavedGame.ts";
 import { holdScreenAwake } from "../../../core/wakeLock.ts";
 import { deckById } from "../../../decks/index.ts";
+import { difficultyLabel } from "../../../decks/wordPool.ts";
 import {
   correctCount,
   countdownValue,
@@ -17,14 +19,13 @@ import {
   type ForeheadState,
 } from "../machine.ts";
 import { resumeForehead } from "../persistence.ts";
-import { difficultyLabel, WARNING_SECONDS } from "../rules.ts";
+import { WARNING_SECONDS } from "../rules.ts";
 import { PlayScreen } from "./PlayScreen.tsx";
 import { ReadyScreen } from "./ReadyScreen.tsx";
 import { SetupScreen } from "./SetupScreen.tsx";
 import { SummaryScreen } from "./SummaryScreen.tsx";
 
 const TICK_MS = 100;
-const randomSeed = () => Math.floor(Math.random() * 2 ** 32);
 
 function isLive(state: ForeheadState) {
   return state.phase === "countdown" || state.phase === "play" || state.phase === "timeUp";

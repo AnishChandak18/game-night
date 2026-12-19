@@ -47,6 +47,11 @@
   color: var(--white);
 }
 
+.accent {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
 .secondary {
   background: var(--white);
   color: var(--ink);
