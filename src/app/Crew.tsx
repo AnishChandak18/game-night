@@ -4,7 +4,9 @@ import { games, type GameId } from "../core/games.ts";
 import { useGameNight } from "../core/gameNightContext.ts";
 import { MAX_PLAYER_NAME_LENGTH } from "../core/players.ts";
 import { championIds } from "../core/stats.ts";
-import { unfinishedGamesWith } from "../core/unfinishedGames.ts";
+import { describeGroup } from "../ui/names.ts";
+import { unfinishedGames } from "../core/unfinishedGames.ts";
+import { useUnfinishedGames } from "../core/useUnfinishedGames.ts";
 import { Avatar } from "../ui/Avatar.tsx";
 import { Button, ButtonLink } from "../ui/Button.tsx";
 import { Chip, ChipGroup } from "../ui/Chip.tsx";
@@ -35,9 +37,12 @@ export function Crew() {
   };
 
   async function askToRemove(playerId: string) {
-    const endsGames = activeCrew ? await unfinishedGamesWith(playerId, activeCrew.id).catch(() => []) : [];
+    const waiting = activeCrew ? await unfinishedGames(activeCrew.id).catch(() => []) : [];
+    const endsGames = waiting.filter((game) => game.seatedIds.includes(playerId)).map((game) => game.gameId);
     setSheet({ kind: "removePlayer", playerId, endsGames });
   }
+
+  const gamesWaiting = useUnfinishedGames().map(({ gameId }) => games[gameId].name);
 
   useEffect(() => {
     document.title = "Who's in?";
@@ -134,7 +139,16 @@ export function Crew() {
         Let&apos;s play
       </ButtonLink>
 
-      <Sheet open={sheet?.kind === "addPlayer"} title="Add a player" onClose={closeSheet}>
+      <Sheet
+        open={sheet?.kind === "addPlayer"}
+        title="Add a player"
+        description={
+          gamesWaiting.length > 0
+            ? `You're in the middle of ${describeGroup(gamesWaiting, gamesWaiting.length)}. New players join from the next game.`
+            : undefined
+        }
+        onClose={closeSheet}
+      >
         <NameForm
           label="Name"
           maxLength={MAX_PLAYER_NAME_LENGTH}

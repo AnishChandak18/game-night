@@ -87,6 +87,14 @@ describe("ImposterGame", () => {
     for (const answer of ["one", "two", "three"]) {
       secrets.push(await peek());
       await user.click(screen.getByRole("button", { name: "Write my answer" }));
+      const question = questionPairs.flatMap((pair) => [pair.real.en, pair.imposter.en]).find((text) => secrets.at(-1)?.includes(text)) ?? "";
+      expect(question).not.toBe("");
+      expect(screen.queryByText(question)).not.toBeInTheDocument();
+      const holdQuestion = screen.getByRole("button", { name: "Hold to see the question" });
+      fireEvent.pointerDown(holdQuestion, { pointerId: 1 });
+      expect(screen.getByRole("heading", { name: question })).toBeInTheDocument();
+      fireEvent.pointerUp(holdQuestion, { pointerId: 1 });
+      expect(screen.queryByText(question)).not.toBeInTheDocument();
       await user.type(screen.getByRole("textbox", { name: "Your answer" }), answer);
       await user.click(screen.getByRole("button", { name: "Lock it in" }));
       expect(screen.queryByText(answer)).not.toBeInTheDocument();

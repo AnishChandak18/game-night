@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { APP_NAME } from "../core/appInfo.ts";
 import { GameNightProvider } from "../core/GameNightProvider.tsx";
-import { saveCrew, saveSettings } from "../core/storage.ts";
+import { saveCrew, saveGame, saveSettings } from "../core/storage.ts";
 import { Home } from "./Home.tsx";
 
 function renderHome() {
@@ -40,6 +40,19 @@ describe("Home", () => {
     await saveSettings({ activeCrewId: "seven", soundOn: true, vibrationOn: true, installHintDismissed: false, howToPlaySeen: [] });
     renderHome();
     expect(await screen.findByText("Perfect for 7")).toBeInTheDocument();
+  });
+
+  it("offers to continue a game only while everyone in it is still here", async () => {
+    const players = ["Riya", "Anish"].map((name) => ({ id: name, name, colour: "yellow" as const }));
+    await saveCrew({ id: "squad", name: "Squad", createdAt: 1, updatedAt: 1, players });
+    await saveSettings({ activeCrewId: "squad", soundOn: true, vibrationOn: true, installHintDismissed: false, howToPlaySeen: [] });
+    const save = (gameId: "mafia" | "imposter" | "charades", updatedAt: number, state: object) =>
+      saveGame({ gameId, crewId: "squad", updatedAt, state });
+    await save("imposter", 1, { phase: "clues", playerIds: ["Riya", "Anish"] });
+    await save("mafia", 2, { phase: "over", playerIds: ["Riya", "Anish"] });
+    await save("charades", 3, { phase: "act", teams: [["Riya", "Gone"], ["Anish"]] });
+    renderHome();
+    expect(await screen.findByRole("link", { name: /Continue/ })).toHaveAttribute("href", "/play/imposter");
   });
 
   it("summarises the active crew", async () => {

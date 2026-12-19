@@ -12,6 +12,7 @@ interface VotePickerProps {
   confirmLabel: (name: string) => string;
   confirmVariant?: ButtonVariant | undefined;
   dark?: boolean;
+  refusal?: (candidate: TilePerson) => string | null;
   onConfirm: (playerId: string | null) => void;
 }
 
@@ -24,10 +25,13 @@ export function VotePicker({
   confirmLabel,
   confirmVariant,
   dark = false,
+  refusal,
   onConfirm,
 }: VotePickerProps) {
   const [choice, setChoice] = useState<string | null>(null);
-  const chosen = candidates.find((candidate) => candidate.id === choice);
+  const tapped = candidates.find((candidate) => candidate.id === choice);
+  const refused = tapped ? (refusal?.(tapped) ?? null) : null;
+  const chosen = refused === null ? tapped : undefined;
   const choseNobody = noneLabel !== undefined && choice === NOBODY;
 
   return (
@@ -37,7 +41,7 @@ export function VotePicker({
           <PlayerTile
             key={candidate.id}
             person={candidate}
-            pressed={candidate.id === choice}
+            pressed={candidate.id === chosen?.id}
             dark={dark}
             onClick={() => {
               setChoice(candidate.id);
@@ -56,6 +60,11 @@ export function VotePicker({
         >
           {noneLabel}
         </Chip>
+      )}
+      {refusal && (
+        <p role="status" className={styles.refusal}>
+          {refused}
+        </p>
       )}
       <div className={styles.spacer} />
       <Button

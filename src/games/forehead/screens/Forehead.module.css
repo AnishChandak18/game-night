@@ -133,6 +133,43 @@
   font-weight: 700;
 }
 
+.readyActions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .readyContent {
+    gap: 8px;
+    padding-top: 12px;
+    padding-bottom: 14px;
+  }
+
+  .readyName {
+    font-size: 44px;
+  }
+
+  .steps {
+    gap: 6px;
+  }
+
+  .step {
+    font-size: 15px;
+  }
+
+  .stepIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .readyActions {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
 /* Play */
 
 .play {

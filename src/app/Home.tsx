@@ -4,6 +4,7 @@ import { APP_NAME } from "../core/appInfo.ts";
 import { useGameNight } from "../core/gameNightContext.ts";
 import { MIN_ROUNDS_FOR_A_NIGHT } from "../core/nights.ts";
 import { useCrewRounds } from "../core/useCrewRounds.ts";
+import { useUnfinishedGames } from "../core/useUnfinishedGames.ts";
 import { games, type GameInfo } from "../core/games.ts";
 import { AvatarStack } from "../ui/Avatar.tsx";
 import { Badge } from "../ui/Chip.tsx";
@@ -49,8 +50,23 @@ function AwardsCard() {
     <Link to="/awards" className={cx(styles.crewPill, styles.awardsCard)}>
       <Crown size={38} />
       <span className={styles.crewSummary}>
-        <span className={styles.awardsTitle}>Tonight&apos;s awards</span>
+        <span className={styles.cardTitle}>Tonight&apos;s awards</span>
         {roundsTonight} rounds played
+      </span>
+      <Icon name="arrowRight" />
+    </Link>
+  );
+}
+
+function ContinueCard() {
+  const [waiting] = useUnfinishedGames();
+  if (!waiting) return null;
+  return (
+    <Link to={`/play/${waiting.gameId}`} className={styles.crewPill}>
+      <Icon name="play" />
+      <span className={styles.crewSummary}>
+        <span className={styles.cardTitle}>Continue {games[waiting.gameId].name}</span>
+        Your game is waiting
       </span>
       <Icon name="arrowRight" />
     </Link>
@@ -180,6 +196,7 @@ export function Home() {
 
       <AppNotices />
       <CrewPill />
+      <ContinueCard />
       <AwardsCard />
       <FeaturedMafia />
 

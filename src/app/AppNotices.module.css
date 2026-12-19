@@ -36,6 +36,25 @@
   margin: 0 2px;
 }
 
+@media (max-width: 359px) {
+  .notice {
+    flex-wrap: wrap;
+  }
+
+  .icon {
+    display: none;
+  }
+
+  .text {
+    flex-basis: calc(100% - 72px);
+  }
+
+  .action {
+    order: 1;
+    width: 100%;
+  }
+}
+
 .action {
   min-height: 48px;
   padding: 0 16px;

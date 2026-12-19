@@ -73,31 +73,36 @@ export function AsleepScreen({ closingRole, nextRole, canSpeak, onNext }: Asleep
   );
 }
 
-const choices: Record<NightRole, { title: string; hint: string; confirm: (name: string) => string }> = {
+const choices: Record<NightRole, { title: string; hint: string; confirm: (name: string) => string; refusal: (name: string) => string }> = {
   mafia: {
     title: "Who goes tonight?",
     hint: "Agree without a word, then put the phone back.",
     confirm: (name) => `Take out ${name}`,
+    refusal: (name) => `${name} is on your side. Pick someone else.`,
   },
   doctor: {
     title: "Who will you protect?",
     hint: "You can pick yourself, but not the same person two nights running.",
     confirm: (name) => `Protect ${name}`,
+    refusal: (name) => `You protected ${name} last night. Pick someone else.`,
   },
   detective: {
     title: "Who will you check?",
     hint: "You'll see straight away if they're Mafia.",
     confirm: (name) => `Check ${name}`,
+    refusal: () => "That's you. Check someone else.",
   },
 };
 
 export function ChooseScreen({
   role,
-  candidates,
+  living,
+  pickableIds,
   onPick,
 }: {
   role: NightRole;
-  candidates: readonly Player[];
+  living: readonly Player[];
+  pickableIds: readonly string[];
   onPick: (playerId: string) => void;
 }) {
   const choice = choices[role];
@@ -109,7 +114,9 @@ export function ChooseScreen({
       <VotePicker
         dark
         label={choice.title}
-        candidates={candidates}
+        candidates={living}
+        // Leaving these names out would give the role away to anyone who glanced at the screen.
+        refusal={({ id, name }) => (pickableIds.includes(id) ? null : choice.refusal(name))}
         confirmLabel={choice.confirm}
         onConfirm={(playerId) => {
           if (playerId) onPick(playerId);

@@ -46,6 +46,22 @@ describe("MafiaGame", () => {
     expect(screen.getByText(/Suggested for 6 players: 1/)).toBeInTheDocument();
   });
 
+  it("waits for the phone's voices before asking for a reader", async () => {
+    vi.stubGlobal("SpeechSynthesisUtterance", vi.fn());
+    vi.stubGlobal("speechSynthesis", { getVoices: () => [], addEventListener: vi.fn(), removeEventListener: vi.fn() });
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      await renderGame(undefined, true);
+      expect(await screen.findByRole("button", { name: "Deal the roles" })).toBeInTheDocument();
+      expect(screen.queryByText(/no voice for the narrator/)).not.toBeInTheDocument();
+      await act(() => vi.advanceTimersByTimeAsync(4000));
+      expect(screen.getByText(/no voice for the narrator/)).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("shows each player their role in private", async () => {
     await renderGame();
     await userEvent.click(await screen.findByRole("button", { name: "Deal the roles" }));
@@ -72,8 +88,12 @@ describe("MafiaGame", () => {
     await userEvent.click(await screen.findByRole("button", { name: "Start the night" }));
     expect(screen.getByText("Everyone, close your eyes.")).toBeInTheDocument();
     await click("Hand the phone to the Mafia");
-    expect(screen.queryByRole("button", { name: nameOf(mafia) })).not.toBeInTheDocument();
+    for (const name of names) expect(screen.getByRole("button", { name })).toBeInTheDocument();
+    await click(nameOf(mafia));
+    expect(screen.getByRole("status")).toHaveTextContent(`${nameOf(mafia)} is on your side.`);
+    expect(screen.getByRole("button", { name: "Tap a name" })).toBeDisabled();
     await click(nameOf(victim));
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
     await click(`Take out ${nameOf(victim)}`);
     expect(screen.queryByText(nameOf(victim))).not.toBeInTheDocument();
 

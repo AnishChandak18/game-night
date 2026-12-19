@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { sounds, unlockAudio } from "../../../core/audio.ts";
 import { useGameNight } from "../../../core/gameNightContext.ts";
 import { vibrate, vibrationPatterns } from "../../../core/haptics.ts";
-import { unlockNarrator, useHasNarratorVoice } from "../../../core/narrator.ts";
+import { unlockNarrator, useNarratorVoice } from "../../../core/narrator.ts";
 import type { Player } from "../../../core/players.ts";
 import { randomSeed } from "../../../core/random.ts";
 import { seatedPlayers } from "../../../core/seating.ts";
@@ -40,8 +40,8 @@ export function MafiaGame() {
     restore: restoreMafiaState,
   });
   const [confirmingQuit, setConfirmingQuit] = useState(false);
-  const hasVoice = useHasNarratorVoice();
-  const canSpeak = hasVoice && settings.soundOn;
+  const voice = useNarratorVoice();
+  const canSpeak = voice === "ready" && settings.soundOn;
 
   const crewPlayers = activeCrew?.players ?? [];
   const players = seatedPlayers(state.playerIds, crewPlayers);
@@ -73,7 +73,7 @@ export function MafiaGame() {
 
   function unlockSound() {
     void unlockAudio();
-    if (canSpeak) unlockNarrator();
+    if (settings.soundOn && voice !== "missing") unlockNarrator();
   }
 
   function moveOn() {
@@ -92,7 +92,7 @@ export function MafiaGame() {
         crew={activeCrew}
         config={state.config}
         narratorNotice={
-          canSpeak
+          settings.soundOn && voice !== "missing"
             ? null
             : `${
                 settings.soundOn ? "This phone has no voice for the narrator." : "Sound is off, so the app can't narrate."
@@ -164,7 +164,8 @@ export function MafiaGame() {
       <ChooseScreen
         key={night.step}
         role={night.step}
-        candidates={seatedPlayers(pickableIds(state, night.step), crewPlayers)}
+        living={living}
+        pickableIds={pickableIds(state, night.step)}
         onPick={(playerId) => {
           dispatch({ type: "pick", playerId });
         }}

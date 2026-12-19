@@ -205,7 +205,7 @@ a.tile:active {
   background: var(--yellow);
 }
 
-.awardsTitle {
+.cardTitle {
   display: block;
   font-family: var(--font-display);
   font-size: 20px;

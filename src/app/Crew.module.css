@@ -93,14 +93,16 @@
 }
 
 .playerName {
-  display: block;
+  display: -webkit-box;
   max-width: 100%;
   margin-top: 8px;
   overflow: hidden;
   font-size: 15px;
   font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .hint {

@@ -36,12 +36,14 @@ export function ReadyScreen({ guesserName, roundLabel, onStart, onBack }: ReadyS
           ))}
         </ol>
         <div className={styles.spacer} />
-        <Button size="hero" fullWidth onClick={onStart}>
-          Start
-        </Button>
-        <Button variant="ghost" fullWidth onClick={onBack}>
-          Back
-        </Button>
+        <div className={styles.readyActions}>
+          <Button size="hero" fullWidth onClick={onStart}>
+            Start
+          </Button>
+          <Button variant="ghost" fullWidth onClick={onBack}>
+            Back
+          </Button>
+        </div>
       </div>
     </main>
   );

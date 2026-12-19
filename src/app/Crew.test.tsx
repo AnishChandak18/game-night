@@ -56,6 +56,23 @@ describe("Crew setup", () => {
     expect(playerNames()).toHaveLength(3);
   });
 
+  it("adds a typed name when Done is tapped, unless it is refused", async () => {
+    const user = userEvent.setup();
+    renderCrew();
+    await user.click(screen.getByRole("button", { name: "Add player" }));
+    const dialog = screen.getByRole("dialog", { name: "Add a player" });
+    const name = within(dialog).getByLabelText("Name");
+    await user.type(name, "Riya{Enter}");
+    await user.type(name, "riya");
+    await user.click(within(dialog).getByRole("button", { name: "Done" }));
+    expect(within(dialog).getByRole("alert")).toHaveTextContent("That name is already taken.");
+    await user.clear(name);
+    await user.type(name, "Anish");
+    await user.click(within(dialog).getByRole("button", { name: "Done" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(playerNames()).toEqual(["RRiya", "AAnish"]);
+  });
+
   it("explains why a duplicate name is refused", async () => {
     const user = userEvent.setup();
     renderCrew();
@@ -76,6 +93,10 @@ describe("Crew setup", () => {
     await saveGame({ gameId: "imposter", crewId: "squad", updatedAt: 1, state: { ...state, phase: "result" } });
     await saveGame({ gameId: "charades", crewId: "squad", updatedAt: 1, state: { phase: "act", teams: [["Meera"], []] } });
     renderCrew();
+
+    await user.click(await screen.findByRole("button", { name: "Add player" }));
+    expect(await screen.findByText(/middle of .*Mafia.*New players join from the next game/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
 
     for (const [name, warning] of [["Riya", /unfinished game of Mafia, and removing them ends it/], ["Meera", /unfinished game of Dumb Charades/], ["Kabir", /^Their scores are removed too/]] as const) {
       await user.click(await screen.findByRole("button", { name: new RegExp(`^${name}`) }));

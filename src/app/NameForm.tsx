@@ -30,6 +30,14 @@ export function NameForm({
   const [error, setError] = useState<NameError | null>(null);
   const [lastAdded, setLastAdded] = useState<string | null>(null);
 
+  const canFinish = keepOpenAfterSubmit && lastAdded !== null;
+
+  function finish() {
+    const result = value.trim() === "" ? null : onSubmit(value);
+    setError(result);
+    if (!result) onDone();
+  }
+
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const result = onSubmit(value);
@@ -69,8 +77,8 @@ export function NameForm({
             {secondaryAction.label}
           </Button>
         )}
-        <Button variant="ghost" fullWidth onClick={onDone}>
-          {keepOpenAfterSubmit && lastAdded ? "Done" : "Cancel"}
+        <Button variant="ghost" fullWidth onClick={canFinish ? finish : onDone}>
+          {canFinish ? "Done" : "Cancel"}
         </Button>
       </SheetActions>
     </form>

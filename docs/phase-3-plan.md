@@ -116,6 +116,14 @@ A test pass over the live version found six problems worth fixing before adding 
   - the short legal review the PRD recommends
   - hosting, because Vercel's free plan is for non-commercial use only
 
+**Added while building:**
+- Home shows **Continue** when the crew has an unfinished Mafia, Imposter or Dumb Charades game.
+- At night, every role sees everyone still in the game. A name that isn't allowed is refused when tapped, so the list no longer gives the role away.
+- In Imposter's Questions mode, the question is hidden while typing and shown only while held.
+- Adding a player during a game says they join from the next one, and a name still in the box is added when **Done** is tapped.
+- Mafia waits up to 4 seconds for the phone's voices before saying there are none.
+- The playtests haven't happened yet, so nothing from them is in this build.
+
 ## Decisions (answered before step 1)
 
 1. **Dumb Charades points:** 2 to each member of the winning team and 1 each for a draw, in line with Mafia.

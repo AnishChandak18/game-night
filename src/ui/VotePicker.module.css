@@ -11,6 +11,12 @@
   align-self: center;
 }
 
+.refusal {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
 .spacer {
   flex: 1;
 }

@@ -1,7 +1,9 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 type VoiceInfo = Pick<SpeechSynthesisVoice, "lang" | "localService">;
 
+// Browsers load their voices after the page, and a phone without any never says so.
+const VOICES_WAIT_MS = 4000;
 const BASE_TIMEOUT_MS = 2500;
 const TIMEOUT_PER_LETTER_MS = 110;
 
@@ -30,8 +32,27 @@ function subscribe(onChange: () => void): () => void {
   };
 }
 
-export function useHasNarratorVoice(): boolean {
-  return useSyncExternalStore(subscribe, () => currentVoice() !== null);
+export type NarratorVoice = "ready" | "loading" | "missing";
+
+function voiceNow(): NarratorVoice {
+  if (currentVoice()) return "ready";
+  return synthesis()?.getVoices().length === 0 ? "loading" : "missing";
+}
+
+export function useNarratorVoice(): NarratorVoice {
+  const voice = useSyncExternalStore(subscribe, voiceNow);
+  const [waitedLongEnough, setWaitedLongEnough] = useState(false);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      setWaitedLongEnough(true);
+    }, VOICES_WAIT_MS);
+    return () => {
+      window.clearTimeout(timeout);
+    };
+  }, []);
+
+  return voice === "loading" && waitedLongEnough ? "missing" : voice;
 }
 
 // Chrome can garbage-collect an utterance mid-sentence and never fire its end event, so hold a reference.
