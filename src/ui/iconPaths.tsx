@@ -25,6 +25,8 @@ export const iconPaths = {
       <path d="M12 9v4M9 2h6" />
     </>
   ),
+  pause: <path d="M8 5v14M16 5v14" />,
+  play: <path d="M7 5l12 7-12 7z" />,
   music: (
     <>
       <path d="M9 18V5l12-2v13" />

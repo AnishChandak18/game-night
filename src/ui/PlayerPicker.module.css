@@ -1,0 +1,10 @@
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.status {
+  margin: 0;
+  font-size: 14px;
+}

@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { sounds, unlockAudio } from "../../../core/audio.ts";
 import { exitFullscreen, enterLandscapeFullscreen } from "../../../core/fullscreen.ts";
 import { useGameNight } from "../../../core/gameNightContext.ts";
 import { vibrate, vibrationPatterns } from "../../../core/haptics.ts";
-import { loadGame, saveGame } from "../../../core/storage.ts";
 import { createTiltDetector, listenToElevation, requestTiltPermission } from "../../../core/tilt.ts";
 import { useMediaQuery } from "../../../core/useMediaQuery.ts";
+import { useSavedGame } from "../../../core/useSavedGame.ts";
 import { holdScreenAwake } from "../../../core/wakeLock.ts";
 import { deckById } from "../../../decks/index.ts";
 import {
@@ -14,10 +14,9 @@ import {
   foreheadReducer,
   initialForeheadState,
   secondsLeft,
-  type ForeheadAction,
   type ForeheadState,
 } from "../machine.ts";
-import { FOREHEAD_SAVE_ID, restoreForeheadState } from "../persistence.ts";
+import { resumeForehead } from "../persistence.ts";
 import { difficultyLabel, WARNING_SECONDS } from "../rules.ts";
 import { PlayScreen } from "./PlayScreen.tsx";
 import { ReadyScreen } from "./ReadyScreen.tsx";
@@ -27,22 +26,18 @@ import { SummaryScreen } from "./SummaryScreen.tsx";
 const TICK_MS = 100;
 const randomSeed = () => Math.floor(Math.random() * 2 ** 32);
 
-type LoadedReducerState = ForeheadState & { loaded: boolean };
-type LoadedAction = ForeheadAction | { type: "loaded"; state: ForeheadState };
-
-function loadingReducer(state: LoadedReducerState, action: LoadedAction): LoadedReducerState {
-  if (action.type === "loaded") return { ...action.state, loaded: true };
-  const next = foreheadReducer(state, action);
-  return next === state ? state : { ...next, loaded: state.loaded };
-}
-
 function isLive(state: ForeheadState) {
   return state.phase === "countdown" || state.phase === "play" || state.phase === "timeUp";
 }
 
 export function ForeheadGame() {
-  const { activeCrew, statsByPlayer, settings, status, recordRound } = useGameNight();
-  const [state, dispatch] = useReducer(loadingReducer, { ...initialForeheadState, loaded: false });
+  const { activeCrew, statsByPlayer, settings, recordRound } = useGameNight();
+  const { state, dispatch, loaded } = useSavedGame({
+    gameId: "forehead",
+    reducer: foreheadReducer,
+    initialState: initialForeheadState,
+    restore: resumeForehead,
+  });
   const [now, setNow] = useState(() => Date.now());
   const [tiltAvailable, setTiltAvailable] = useState(true);
   const isPortraitTouch = useMediaQuery("(orientation: portrait) and (pointer: coarse)");
@@ -65,43 +60,11 @@ export function ForeheadGame() {
     document.title = "Forehead";
   }, []);
 
-  useEffect(() => {
-    if (status !== "ready" || state.loaded) return;
-    let cancelled = false;
-    void loadGame(FOREHEAD_SAVE_ID)
-      .catch(() => undefined)
-      .then((saved) => {
-        if (cancelled) return;
-        const restored =
-          saved?.crewId === (activeCrew?.id ?? null)
-            ? foreheadReducer(restoreForeheadState(saved.state), { type: "resume", now: Date.now() })
-            : initialForeheadState;
-        dispatch({ type: "loaded", state: restored });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [status, state.loaded, activeCrew?.id]);
-
   const firstPlayerId = players[0]?.id;
   useEffect(() => {
-    if (!state.loaded || state.phase !== "setup") return;
+    if (!loaded || state.phase !== "setup") return;
     if (!guesser && firstPlayerId) dispatch({ type: "configure", changes: { guesserId: firstPlayerId } });
-  }, [state.loaded, state.phase, guesser, firstPlayerId]);
-
-  useEffect(() => {
-    if (!state.loaded) return;
-    const { loaded: _loaded, ...gameState } = state;
-    void saveGame({
-      id: FOREHEAD_SAVE_ID,
-      gameId: "forehead",
-      crewId: activeCrew?.id ?? null,
-      updatedAt: Date.now(),
-      state: gameState,
-    }).catch((error: unknown) => {
-      console.error("Could not save the Forehead round", error);
-    });
-  }, [state, activeCrew?.id]);
+  }, [loaded, state.phase, guesser, firstPlayerId, dispatch]);
 
   const live = isLive(state);
 
@@ -115,7 +78,7 @@ export function ForeheadGame() {
     return () => {
       window.clearInterval(interval);
     };
-  }, [live]);
+  }, [live, dispatch]);
 
   useEffect(() => {
     if (!live) return;
@@ -130,7 +93,7 @@ export function ForeheadGame() {
     const answerNow = Date.now();
     setNow(answerNow);
     dispatch({ type: "answer", correct, now: answerNow, seed: randomSeed() });
-  }, []);
+  }, [dispatch]);
 
   const tiltPhase = tiltAvailable && (state.phase === "countdown" || state.phase === "play") ? state.phase : null;
   useEffect(() => {
@@ -197,7 +160,7 @@ export function ForeheadGame() {
     dispatch({ type: "saveRound", playerIds });
   }
 
-  if (!state.loaded) return null;
+  if (!loaded) return null;
 
   const deckLabel = deckById(state.config.deckId)?.label ?? "";
   const roundLabel = `${deckLabel} · ${difficultyLabel(state.config.difficulty)}`;

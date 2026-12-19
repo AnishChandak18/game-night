@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import { startClock } from "../../core/discussionClock.ts";
+import { games } from "../../core/games.ts";
+import { seatingProblem, toggleSittingOut } from "../../core/seating.ts";
 import { Avatar, AvatarStack } from "../../ui/Avatar.tsx";
 import { Button, ButtonLink } from "../../ui/Button.tsx";
 import { Badge, Chip, ChipGroup } from "../../ui/Chip.tsx";
@@ -8,9 +11,13 @@ import { Crown } from "../../ui/Crown.tsx";
 import { Icon } from "../../ui/Icon.tsx";
 import { IconButton } from "../../ui/IconButton.tsx";
 import { iconNames } from "../../ui/iconPaths.tsx";
+import { DiscussionTimer } from "../../ui/DiscussionTimer.tsx";
+import { PassRound } from "../../ui/PassRound.tsx";
 import { PassScreen } from "../../ui/PassScreen.tsx";
+import { PlayerPicker } from "../../ui/PlayerPicker.tsx";
 import { StickerCard, type ShadowSize } from "../../ui/StickerCard.tsx";
 import { Timer } from "../../ui/Timer.tsx";
+import { VotePicker } from "../../ui/VotePicker.tsx";
 import styles from "./DevGallery.module.css";
 
 const surfaces: SurfaceColour[] = ["paper", "ink", "red", "yellow", "teal", "violet", "pink", "white"];
@@ -42,6 +49,10 @@ export function DevGallery() {
   const [difficulty, setDifficulty] = useState<"easy" | "medium" | "hard" | "mixed">("mixed");
   const [seconds, setSeconds] = useState(60);
   const [passLog, setPassLog] = useState<string[]>([]);
+  const [sittingOutIds, setSittingOutIds] = useState<string[]>([]);
+  const [clock, setClock] = useState(() => startClock(90, Date.now()));
+  const [passIndex, setPassIndex] = useState(0);
+  const [vote, setVote] = useState("none yet");
   const liveSeconds = useCountdown(12);
 
   useEffect(() => {
@@ -205,6 +216,61 @@ export function DevGallery() {
           </PassScreen>
         </div>
         <div className={styles.log}>Events: {passLog.length ? passLog.join(", ") : "none yet"}</div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Who&apos;s playing</h2>
+        <div style={{ maxWidth: 390 }}>
+          <PlayerPicker
+            players={samplePeople}
+            sittingOutIds={sittingOutIds}
+            problem={seatingProblem(games.mafia, samplePeople.length - sittingOutIds.length)}
+            onToggle={(playerId) => {
+              setSittingOutIds((ids) => toggleSittingOut(ids, playerId));
+            }}
+          />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Discussion timer</h2>
+        <div style={{ maxWidth: 390 }}>
+          <DiscussionTimer clock={clock} onChange={setClock} />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Vote picker</h2>
+        {(["violet", "ink"] as const).map((surface) => (
+          <StickerCard key={surface} colour={surface} style={{ maxWidth: 390 }}>
+            <VotePicker
+              candidates={samplePeople}
+              noneLabel="No one leaves"
+              confirmLabel={(name) => `Vote out ${name}`}
+              onConfirm={(playerId) => {
+                setVote(playerId ?? "nobody");
+              }}
+            />
+          </StickerCard>
+        ))}
+        <div className={styles.log}>Vote: {vote}</div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Pass round</h2>
+        <div className={styles.phoneFrame}>
+          <PassRound
+            players={samplePeople}
+            index={passIndex}
+            gameName="Imposter"
+            accent="violet"
+            lastDoneLabel="Everyone's ready"
+            renderSecret={(player) => <span className={styles.secretRole}>{player.name}&apos;s word</span>}
+            onDone={() => {
+              setPassIndex((index) => (index + 1) % samplePeople.length);
+            }}
+          />
+        </div>
       </section>
     </main>
   );

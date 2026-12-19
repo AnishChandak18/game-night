@@ -1,14 +1,9 @@
+import { isRecord } from "../../core/isRecord.ts";
 import { deckById } from "../../decks/index.ts";
-import { initialForeheadState, type ForeheadState, type Phase } from "./machine.ts";
+import { foreheadReducer, initialForeheadState, type ForeheadState, type Phase } from "./machine.ts";
 import { difficultyChoices, timerChoices } from "./rules.ts";
 
-export const FOREHEAD_SAVE_ID = "forehead";
-
 const phases: readonly Phase[] = ["setup", "ready", "countdown", "play", "timeUp", "summary"];
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
 
 export function restoreForeheadState(saved: unknown): ForeheadState {
   if (!isRecord(saved) || !isRecord(saved.config)) return initialForeheadState;
@@ -43,4 +38,8 @@ export function restoreForeheadState(saved: unknown): ForeheadState {
     results,
     used,
   };
+}
+
+export function resumeForehead(saved: unknown, now: number): ForeheadState {
+  return foreheadReducer(restoreForeheadState(saved), { type: "resume", now });
 }

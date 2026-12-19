@@ -4,7 +4,6 @@ import { MemoryRouter } from "react-router";
 import { GameNightProvider } from "../../../core/GameNightProvider.tsx";
 import { saveCrew, saveGame, saveSettings } from "../../../core/storage.ts";
 import { foreheadReducer, initialForeheadState, type ForeheadState } from "../machine.ts";
-import { FOREHEAD_SAVE_ID } from "../persistence.ts";
 import { ForeheadGame } from "./ForeheadGame.tsx";
 
 async function seedCrew() {
@@ -64,7 +63,7 @@ describe("ForeheadGame", () => {
         { word: "Lagaan", correct: false },
       ],
     };
-    await saveGame({ id: FOREHEAD_SAVE_ID, gameId: "forehead", crewId: "squad", updatedAt: 1, state: interrupted });
+    await saveGame({ id: "forehead", gameId: "forehead", crewId: "squad", updatedAt: 1, state: interrupted });
 
     renderGame();
 
