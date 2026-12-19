@@ -10,7 +10,7 @@ Everything below was checked in a desktop browser except the items marked **phon
 
 The phones need the app over **HTTPS**. Service workers, install and motion sensors are all blocked on plain `http://` (only `localhost` is exempt, and a phone can't reach your Mac's localhost). Pick one:
 
-- **Deploy a preview** to Netlify or Cloudflare Pages: build command `npm run build`, output folder `dist`. `public/_redirects` and `public/_headers` are already set up for both.
+- **Use the Vercel deployment**: Vercel builds every push to `main`, using the settings in `vercel.json`.
 - **Tunnel your local preview**: run `npm run build && npm run preview`, then expose port 4173 with a tunnel tool such as `cloudflared tunnel --url http://localhost:4173`.
 
 ## Android (Chrome)

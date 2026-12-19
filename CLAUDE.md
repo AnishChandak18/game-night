@@ -7,7 +7,7 @@ Design canvas: https://claude.ai/artifact/8LXzd8JJuhxfL21mNKjVEr (copies of each
 
 ## Decisions
 
-- Stack: Vite + React + TypeScript, static hosting (Cloudflare Pages or Netlify), HTTPS
+- Stack: Vite + React + TypeScript, static hosting on Vercel (`vercel.json`), deployed from `main`, HTTPS
 - PWA via `vite-plugin-pwa` (Workbox), precache everything; works fully offline after first visit
 - Storage: IndexedDB (via `idb`) for crews, stats, custom decks and in-progress games; save after every action
 - Launch lineup (v1): Forehead, Mafia, Imposter, Dumb Charades. Antakshari comes later (Phase 4), shown as "Coming after launch" on Home
