@@ -2,6 +2,7 @@ import type { Crew } from "../../../core/crews.ts";
 import type { PlayerStats } from "../../../core/stats.ts";
 import { decks } from "../../../decks/index.ts";
 import { difficultyChoices } from "../../../decks/wordPool.ts";
+import { HowToPlay } from "../../../howToPlay/HowToPlay.tsx";
 import { Avatar } from "../../../ui/Avatar.tsx";
 import { Button, ButtonLink } from "../../../ui/Button.tsx";
 import { ChipGroup } from "../../../ui/Chip.tsx";
@@ -31,6 +32,7 @@ export function SetupScreen({ crew, config, statsByPlayer, onConfigure, onStart 
       <header className={styles.header}>
         <IconLink to="/" icon="back" label="Back to home" />
         <h1 className={styles.title}>Forehead</h1>
+        <HowToPlay gameId="forehead" />
       </header>
 
       {players.length === 0 ? (

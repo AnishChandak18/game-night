@@ -76,21 +76,21 @@ describe("storage", () => {
   it("starts empty with default settings", async () => {
     const data = await loadAll();
     expect(data.crews).toEqual([]);
-    expect(data.settings).toEqual({ activeCrewId: null, soundOn: true, vibrationOn: true, installHintDismissed: false });
+    expect(data.settings).toEqual({ activeCrewId: null, soundOn: true, vibrationOn: true, installHintDismissed: false, howToPlaySeen: [] });
   });
 
   it("keeps crews, stats and settings across a reopen, crews oldest first", async () => {
     await saveCrew(crew("b", 20));
     await saveCrew(crew("a", 10));
     await saveRound({ round: round("a1", "a", 1), stats: statsFor("a", 3) });
-    await saveSettings({ activeCrewId: "b", soundOn: false, vibrationOn: true, installHintDismissed: false });
+    await saveSettings({ activeCrewId: "b", soundOn: false, vibrationOn: true, installHintDismissed: false, howToPlaySeen: [] });
 
     await closeGameNightDb();
     const data = await loadAll();
 
     expect(data.crews.map((saved) => saved.id)).toEqual(["a", "b"]);
     expect(data.stats).toHaveLength(1);
-    expect(data.settings).toEqual({ activeCrewId: "b", soundOn: false, vibrationOn: true, installHintDismissed: false });
+    expect(data.settings).toEqual({ activeCrewId: "b", soundOn: false, vibrationOn: true, installHintDismissed: false, howToPlaySeen: [] });
   });
 
   it("deletes a crew together with its players' stats and history only", async () => {
@@ -126,7 +126,7 @@ describe("storage", () => {
 
   it("clears everything on reset", async () => {
     await saveCrew(crew("a", 1));
-    await saveSettings({ activeCrewId: "a", soundOn: false, vibrationOn: false, installHintDismissed: false });
+    await saveSettings({ activeCrewId: "a", soundOn: false, vibrationOn: false, installHintDismissed: false, howToPlaySeen: [] });
     await saveRound({ round: round("a1", "a", 1), stats: statsFor("a", 1) });
     await clearAllData();
     expect(await loadRounds("a")).toEqual([]);

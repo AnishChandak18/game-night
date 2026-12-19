@@ -2,12 +2,20 @@ import type { ReactNode } from "react";
 import { IconLink } from "./IconButton.tsx";
 import styles from "./SetupLayout.module.css";
 
-export function SetupLayout({ title, footer, children }: { title: string; footer: ReactNode; children: ReactNode }) {
+interface SetupLayoutProps {
+  title: string;
+  headerAction: ReactNode;
+  footer: ReactNode;
+  children: ReactNode;
+}
+
+export function SetupLayout({ title, headerAction, footer, children }: SetupLayoutProps) {
   return (
     <main className={styles.screen}>
       <header className={styles.header}>
         <IconLink to="/" icon="back" label="Back to home" />
         <h1 className={styles.title}>{title}</h1>
+        {headerAction}
       </header>
       {children}
       <div className={styles.spacer} />

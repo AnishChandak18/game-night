@@ -37,7 +37,7 @@ describe("Home", () => {
       updatedAt: 1,
       players: Array.from({ length: 7 }, (_, index) => ({ id: `p${index}`, name: `P${index}`, colour: "yellow" as const })),
     });
-    await saveSettings({ activeCrewId: "seven", soundOn: true, vibrationOn: true, installHintDismissed: false });
+    await saveSettings({ activeCrewId: "seven", soundOn: true, vibrationOn: true, installHintDismissed: false, howToPlaySeen: [] });
     renderHome();
     expect(await screen.findByText("Perfect for 7")).toBeInTheDocument();
   });
@@ -54,7 +54,7 @@ describe("Home", () => {
         colour: (["yellow", "teal", "violet", "pink"] as const)[index % 4] ?? "yellow",
       })),
     });
-    await saveSettings({ activeCrewId: "squad", soundOn: true, vibrationOn: true, installHintDismissed: false });
+    await saveSettings({ activeCrewId: "squad", soundOn: true, vibrationOn: true, installHintDismissed: false, howToPlaySeen: [] });
 
     renderHome();
 

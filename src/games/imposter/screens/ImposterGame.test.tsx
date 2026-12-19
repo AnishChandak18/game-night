@@ -17,7 +17,7 @@ const playerIds = players.map((player) => player.id);
 
 async function renderGame(state?: ImposterState, crewPlayers = players) {
   await saveCrew({ id: "squad", name: "Squad", createdAt: 1, updatedAt: 1, players: crewPlayers });
-  await saveSettings({ ...defaultSettings, activeCrewId: "squad", soundOn: false, vibrationOn: false });
+  await saveSettings({ ...defaultSettings, howToPlaySeen: ["imposter"], activeCrewId: "squad", soundOn: false, vibrationOn: false });
   if (state) await saveGame({ gameId: "imposter", crewId: "squad", updatedAt: 1, state });
   return render(
     <GameNightProvider>

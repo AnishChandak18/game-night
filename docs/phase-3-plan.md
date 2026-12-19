@@ -71,6 +71,8 @@ A test pass over the live version found six problems worth fixing before adding 
 
 **Tests:** shown once per game, skip, reopen, keyboard and screen reader use.
 
+**Added while building:** the cards sit over the setup screen, so they open the first time someone reaches a game's setup. **Reset all data** brings them back.
+
 ## Step 4. Night awards and crew stats
 
 **Night awards** (`Awards.dc.html`): the night's champion, then up to four award tiles.

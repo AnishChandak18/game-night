@@ -1,6 +1,7 @@
 import type { Crew } from "../../../core/crews.ts";
 import { games } from "../../../core/games.ts";
 import { playersIn, seatingProblem } from "../../../core/seating.ts";
+import { HowToPlay } from "../../../howToPlay/HowToPlay.tsx";
 import { Button, ButtonLink } from "../../../ui/Button.tsx";
 import { ChipGroup } from "../../../ui/Chip.tsx";
 import { PlayerPicker } from "../../../ui/PlayerPicker.tsx";
@@ -48,7 +49,7 @@ export function SetupScreen({ crew, config, narratorNotice, dispatch, onStart }:
     );
 
   return (
-    <SetupLayout title={game.name} footer={footer}>
+    <SetupLayout title={game.name} headerAction={<HowToPlay gameId="mafia" />} footer={footer}>
       {narratorNotice && <p className={styles.notice}>{narratorNotice}</p>}
 
       <SetupField label="Who's playing">

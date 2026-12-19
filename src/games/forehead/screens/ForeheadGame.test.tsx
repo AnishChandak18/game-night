@@ -17,7 +17,7 @@ async function seedCrew() {
       { id: "anish", name: "Anish", colour: "teal" },
     ],
   });
-  await saveSettings({ activeCrewId: "squad", soundOn: false, vibrationOn: false, installHintDismissed: false });
+  await saveSettings({ activeCrewId: "squad", soundOn: false, vibrationOn: false, installHintDismissed: false, howToPlaySeen: ["forehead"] });
 }
 
 function renderGame() {

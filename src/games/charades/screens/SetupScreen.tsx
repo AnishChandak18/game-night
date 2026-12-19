@@ -5,6 +5,7 @@ import { randomSeed } from "../../../core/random.ts";
 import { playersIn, seatedPlayers, seatingProblem } from "../../../core/seating.ts";
 import { decks } from "../../../decks/index.ts";
 import { difficultyChoices } from "../../../decks/wordPool.ts";
+import { HowToPlay } from "../../../howToPlay/HowToPlay.tsx";
 import { Button, ButtonLink } from "../../../ui/Button.tsx";
 import { ChipGroup } from "../../../ui/Chip.tsx";
 import { PlayerPicker } from "../../../ui/PlayerPicker.tsx";
@@ -63,7 +64,7 @@ export function SetupScreen({ crew, config, dispatch, onStart }: SetupScreenProp
     );
 
   return (
-    <SetupLayout title={game.name} footer={footer}>
+    <SetupLayout title={game.name} headerAction={<HowToPlay gameId="charades" />} footer={footer}>
       <SetupField label="Category">
         <ChipGroup
           label="Category"

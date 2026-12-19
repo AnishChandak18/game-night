@@ -17,7 +17,7 @@ const players = [
 
 async function renderGame(state?: CharadesState, crewPlayers = players) {
   await saveCrew({ id: "squad", name: "Squad", createdAt: 1, updatedAt: 1, players: crewPlayers });
-  await saveSettings({ ...defaultSettings, activeCrewId: "squad", soundOn: false, vibrationOn: false });
+  await saveSettings({ ...defaultSettings, howToPlaySeen: ["charades"], activeCrewId: "squad", soundOn: false, vibrationOn: false });
   if (state) await saveGame({ gameId: "charades", crewId: "squad", updatedAt: 1, state });
   return render(
     <GameNightProvider>

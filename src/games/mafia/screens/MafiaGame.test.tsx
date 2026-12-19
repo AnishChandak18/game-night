@@ -21,7 +21,7 @@ const stateAfter = (...actions: MafiaAction[]) => actions.reduce(mafiaReducer, i
 
 async function renderGame(state?: MafiaState, soundOn = false) {
   await saveCrew({ id: "squad", name: "Squad", createdAt: 1, updatedAt: 1, players });
-  await saveSettings({ ...defaultSettings, activeCrewId: "squad", soundOn, vibrationOn: false });
+  await saveSettings({ ...defaultSettings, howToPlaySeen: ["mafia"], activeCrewId: "squad", soundOn, vibrationOn: false });
   if (state) await saveGame({ gameId: "mafia", crewId: "squad", updatedAt: 1, state });
   return render(
     <GameNightProvider>

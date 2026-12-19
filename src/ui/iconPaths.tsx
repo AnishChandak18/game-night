@@ -11,6 +11,12 @@ export const iconPaths = {
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
   arrowUp: <path d="M12 19V5M5 12l7-7 7 7" />,
   arrowDown: <path d="M12 5v14M5 12l7 7 7-7" />,
+  help: (
+    <>
+      <path d="M8 8.5a4 4 0 1 1 5.6 3.6c-1.1.5-1.6 1.2-1.6 2.6" />
+      <path d="M12 19v.01" />
+    </>
+  ),
   plus: <path d="M12 5v14M5 12h14" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   eye: (
