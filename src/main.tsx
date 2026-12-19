@@ -4,9 +4,11 @@ import { registerSW } from "virtual:pwa-register";
 import { App } from "./app/App.tsx";
 import { announceUpdate } from "./core/appUpdate.ts";
 import { listenForInstallPrompt } from "./core/install.ts";
+import { startUsageCounts } from "./core/usageCounts.ts";
 import "./ui/global.css";
 
 listenForInstallPrompt();
+if (import.meta.env.PROD && window.location.hostname !== "localhost") startUsageCounts();
 
 const updateServiceWorker = registerSW({
   onNeedRefresh() {

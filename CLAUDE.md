@@ -13,6 +13,7 @@ Design canvas: https://claude.ai/artifact/8LXzd8JJuhxfL21mNKjVEr (copies of each
 - Launch lineup (v1): Forehead, Mafia, Imposter, Dumb Charades. Antakshari comes later (Phase 4), shown as "Coming after launch" on Home
 - Mafia: 6–12 players
 - Hinglish: a language toggle in Settings that applies to every deck, not a separate deck
+- Usage counts: anonymous, cookie-free Vercel Web Analytics (`core/usageCounts.ts`), page paths only. Never send names, crews, answers or scores; keep the note in Settings true
 - App name is still open; use "Game Night" as a working name and keep it in one constant
 - Coup is NOT part of this app (licensed game); never add it
 - No trademarked names: never "Heads Up", "Spyfall", "Pictionary", "Werewolf"

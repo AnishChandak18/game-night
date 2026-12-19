@@ -44,7 +44,9 @@ export function Settings() {
 
       <h2 className={styles.sectionTitle}>Data</h2>
       <p className={styles.about}>
-        Crews and scores stay on this phone. Nothing is sent anywhere.
+        Names, scores and answers stay on this phone. When you&apos;re online, the app sends anonymous counts to
+        Vercel, which hosts it: which screens were opened, whether it was installed, and basics like phone type
+        and rough location.
       </p>
       <Button
         variant="secondary"
