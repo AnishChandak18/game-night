@@ -1,4 +1,5 @@
 import { inject, pageview, type BeforeSendEvent } from "@vercel/analytics";
+import type { createBrowserRouter } from "react-router";
 import { isRunningInstalled } from "./install.ts";
 
 // The free plan has no custom events, so these show up in the dashboard as pages.
@@ -22,8 +23,25 @@ function isFirstLoadOfThisOpen(): boolean {
   return true;
 }
 
-export function startUsageCounts(): void {
-  inject({ mode: "production", beforeSend: withoutQuery });
+type Router = Pick<ReturnType<typeof createBrowserRouter>, "state" | "subscribe">;
+
+// Vercel's script keeps the last path it was given and reuses it for pages it tracks by itself, so once
+// one path is named by hand, every page has to be.
+function countPages(router: Router): void {
+  let lastPath: string | null = null;
+  const countCurrentPage = ({ location, matches }: Router["state"]) => {
+    const isKnownPage = matches.length > 0 && matches.at(-1)?.route.path !== "*";
+    if (!isKnownPage || location.pathname === lastPath) return;
+    lastPath = location.pathname;
+    pageview({ path: lastPath });
+  };
+  countCurrentPage(router.state);
+  router.subscribe(countCurrentPage);
+}
+
+export function startUsageCounts(router: Router): void {
+  inject({ mode: "production", beforeSend: withoutQuery, disableAutoTrack: true });
+  countPages(router);
   window.addEventListener("appinstalled", () => {
     pageview({ path: INSTALLED_PATH });
   });
