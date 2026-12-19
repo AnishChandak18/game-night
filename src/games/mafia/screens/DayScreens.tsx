@@ -70,9 +70,11 @@ export function DiscussScreen({ living, mafiaLeft, clock, onClock, onTimeUp, onV
 export function VoteScreen({
   living,
   onVote,
+  onBack,
 }: {
   living: readonly Player[];
   onVote: (playerId: string | null) => void;
+  onBack: () => void;
 }) {
   return (
     <>
@@ -85,6 +87,9 @@ export function VoteScreen({
         confirmLabel={(name) => `Vote out ${name}`}
         onConfirm={onVote}
       />
+      <Button variant="ghost" fullWidth onClick={onBack}>
+        Back to the discussion
+      </Button>
     </>
   );
 }

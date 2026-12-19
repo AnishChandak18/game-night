@@ -2,7 +2,8 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { GameNightProvider } from "../core/GameNightProvider.tsx";
-import { loadAll } from "../core/storage.ts";
+import { defaultSettings } from "../core/settings.ts";
+import { loadAll, saveCrew, saveGame, saveSettings } from "../core/storage.ts";
 import { Crew } from "./Crew.tsx";
 
 function renderCrew() {
@@ -65,6 +66,25 @@ describe("Crew setup", () => {
     expect(within(dialog).getByRole("alert")).toHaveTextContent("That name is already taken.");
   });
 
+  it("warns before a removal that would end an unfinished game", async () => {
+    const user = userEvent.setup();
+    const players = ["Riya", "Anish", "Kabir"].map((name) => ({ id: name, name, colour: "yellow" as const }));
+    await saveCrew({ id: "squad", name: "Squad", createdAt: 1, updatedAt: 1, players });
+    await saveSettings({ ...defaultSettings, activeCrewId: "squad" });
+    const state = { phase: "discuss", playerIds: ["Riya", "Anish"] };
+    await saveGame({ gameId: "mafia", crewId: "squad", updatedAt: 1, state });
+    await saveGame({ gameId: "imposter", crewId: "squad", updatedAt: 1, state: { ...state, phase: "result" } });
+    renderCrew();
+
+    for (const [name, warning] of [["Riya", /unfinished game of Mafia, and removing them ends it/], ["Kabir", /^Their scores are removed too/]] as const) {
+      await user.click(await screen.findByRole("button", { name: new RegExp(`^${name}`) }));
+      await user.click(screen.getByRole("button", { name: `Remove ${name}` }));
+      const dialog = await screen.findByRole("dialog", { name: `Remove ${name}?` });
+      expect(within(dialog).getByText(warning)).toBeInTheDocument();
+      await user.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    }
+  });
+
   it("renames and removes a player", async () => {
     const user = userEvent.setup();
     renderCrew();
@@ -79,7 +99,7 @@ describe("Crew setup", () => {
 
     await user.click(screen.getByRole("button", { name: /^Anish/ }));
     await user.click(screen.getByRole("button", { name: "Remove Anish" }));
-    await user.click(within(screen.getByRole("dialog", { name: "Remove Anish?" })).getByRole("button", { name: "Remove" }));
+    await user.click(within(await screen.findByRole("dialog", { name: "Remove Anish?" })).getByRole("button", { name: "Remove" }));
     expect(playerNames()).toEqual(["RRiya S"]);
   });
 

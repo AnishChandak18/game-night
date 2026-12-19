@@ -1,9 +1,10 @@
-import { startClock, type DiscussionClock } from "../../core/discussionClock.ts";
+import { pauseClock, resumeClock, startClock, type DiscussionClock } from "../../core/discussionClock.ts";
+import { games } from "../../core/games.ts";
 import { drawUnused, seededShuffle } from "../../core/random.ts";
 import { toggleSittingOut } from "../../core/seating.ts";
 import type { UsedItems } from "../../core/usedItems.ts";
 import { questionPairs } from "../../decks/questionPairs.ts";
-import { poolFor, usedKey, type DifficultyChoice } from "../../decks/wordPool.ts";
+import { poolFor, type DifficultyChoice } from "../../decks/wordPool.ts";
 import { cleanAnswer, wasCaught, type DiscussionSeconds, type ImposterMode } from "./rules.ts";
 
 export const phases = ["setup", "pass", "clues", "gather", "discuss", "vote", "guess", "result"] as const;
@@ -43,7 +44,9 @@ export type ImposterAction =
   | { type: "skip"; seed: number }
   | { type: "startDiscussion"; now: number }
   | { type: "setClock"; clock: DiscussionClock }
-  | { type: "openVote" }
+  | { type: "openVote"; now: number }
+  | { type: "backToDiscussion"; now: number }
+  | { type: "leave"; playerId: string; seed: number }
   | { type: "vote"; playerId: string | null }
   | { type: "guess"; right: boolean }
   | { type: "nextRound"; seed: number }
@@ -71,7 +74,7 @@ export const initialImposterState: ImposterState = {
 
 function deal(state: ImposterState, seed: number): ImposterState {
   const { mode, deckId, difficulty } = state.config;
-  const key = mode === "questions" ? QUESTIONS_KEY : usedKey(deckId, difficulty);
+  const key = mode === "questions" ? QUESTIONS_KEY : deckId;
   const pool = mode === "questions" ? questionIds : poolFor(deckId, difficulty);
   const draw = drawUnused(pool, state.used[key] ?? [], seed);
   if (!draw) return state;
@@ -94,6 +97,10 @@ function deal(state: ImposterState, seed: number): ImposterState {
 function passOn(state: ImposterState): ImposterState {
   if (state.passIndex < state.playerIds.length - 1) return { ...state, passIndex: state.passIndex + 1 };
   return { ...state, phase: state.config.mode === "words" ? "clues" : "gather" };
+}
+
+export function canLeave(state: ImposterState): boolean {
+  return state.phase !== "setup" && state.phase !== "result" && state.playerIds.length > games.imposter.minPlayers;
 }
 
 export function toSetup(state: ImposterState): ImposterState {
@@ -138,7 +145,20 @@ export function imposterReducer(state: ImposterState, action: ImposterAction): I
       return state.phase === "discuss" ? { ...state, clock: action.clock } : state;
 
     case "openVote":
-      return state.phase === "discuss" ? { ...state, phase: "vote", clock: null } : state;
+      return state.phase === "discuss" ? { ...state, phase: "vote", clock: state.clock && pauseClock(state.clock, action.now) } : state;
+
+    case "backToDiscussion": {
+      if (state.phase !== "vote") return state;
+      const clock = state.clock ?? startClock(state.config.seconds, action.now);
+      return { ...state, phase: "discuss", clock: resumeClock(clock, action.now) };
+    }
+
+    case "leave": {
+      if (!canLeave(state) || !state.playerIds.includes(action.playerId)) return state;
+      const sittingOutIds = [...state.config.sittingOutIds, action.playerId];
+      const playerIds = state.playerIds.filter((id) => id !== action.playerId);
+      return deal({ ...state, config: { ...state.config, sittingOutIds }, playerIds }, action.seed);
+    }
 
     case "vote": {
       if (state.phase !== "vote") return state;

@@ -31,5 +31,5 @@ export function drawUnused(
   const last = used.at(-1);
   const candidates = isRefill ? pool.filter((item) => pool.length === 1 || item !== last) : fresh;
   const item = seededShuffle(candidates, seed)[0];
-  return item === undefined ? null : { item, used: isRefill ? [item] : [...used, item] };
+  return item === undefined ? null : { item, used: [...(isRefill ? used.filter((word) => !pool.includes(word)) : used), item] };
 }

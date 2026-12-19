@@ -35,7 +35,7 @@ export function leavingLine(state: MafiaState, nameOf: (id: string) => string): 
   const { lastOutId: outId, phase } = state;
   if (!outId) return phase === "dawn" ? "Everyone made it through the night." : "No one leaves today.";
   const role = roleWithArticle[state.roleById[outId] ?? "villager"];
-  const how = phase === "dawn" ? "was taken out in the night" : "was voted out";
+  const how = state.hadToGo ? "had to go" : phase === "dawn" ? "was taken out in the night" : "was voted out";
   return `${nameOf(outId)} ${how}. ${nameOf(outId)} was ${role}.`;
 }
 

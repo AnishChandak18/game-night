@@ -43,13 +43,13 @@ export function useSavedGame<State, Action>({
   const { loaded, state } = envelope;
 
   useEffect(() => {
-    if (status !== "ready" || loaded) return;
+    if (status === "loading" || loaded) return;
     let cancelled = false;
-    void loadGame(gameId)
+    void loadGame(gameId, crewId)
       .catch(() => undefined)
       .then((saved) => {
         if (cancelled) return;
-        send({ kind: "loaded", state: saved?.crewId === crewId ? restore(saved.state, Date.now()) : initialState });
+        send({ kind: "loaded", state: saved ? restore(saved.state, Date.now()) : initialState });
       });
     return () => {
       cancelled = true;
@@ -58,7 +58,7 @@ export function useSavedGame<State, Action>({
 
   useEffect(() => {
     if (!loaded) return;
-    void saveGame({ id: gameId, gameId, crewId, updatedAt: Date.now(), state }).catch((error: unknown) => {
+    void saveGame({ gameId, crewId, updatedAt: Date.now(), state }).catch((error: unknown) => {
       console.error(`Could not save the ${gameId} game`, error);
     });
   }, [loaded, state, crewId, gameId]);

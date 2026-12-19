@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { GameNightProvider } from "../../../core/GameNightProvider.tsx";
@@ -31,6 +31,10 @@ function renderGame() {
 }
 
 describe("ForeheadGame", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("asks for players when the crew is empty", async () => {
     renderGame();
     expect(await screen.findByRole("link", { name: "Add players" })).toHaveAttribute("href", "/crew");
@@ -62,7 +66,7 @@ describe("ForeheadGame", () => {
         { word: "Lagaan", correct: false },
       ],
     };
-    await saveGame({ id: "forehead", gameId: "forehead", crewId: "squad", updatedAt: 1, state: interrupted });
+    await saveGame({ gameId: "forehead", crewId: "squad", updatedAt: 1, state: interrupted });
     renderGame();
     expect(await screen.findByRole("heading", { name: "Riya's round" })).toBeInTheDocument();
   }
@@ -99,5 +103,54 @@ describe("ForeheadGame", () => {
     await user.click(screen.getByRole("button", { name: "Discard round" }));
     expect(await screen.findByRole("button", { name: "Start round for Riya" })).toBeInTheDocument();
     expect(await loadRounds("squad")).toEqual([]);
+  });
+
+  function holdPhone(portrait: boolean) {
+    let isPortrait = portrait;
+    const listeners = new Set<() => void>();
+    vi.spyOn(window, "matchMedia").mockImplementation(
+      (media) =>
+        ({
+          get matches() {
+            return isPortrait && media.includes("portrait");
+          },
+          media,
+          addEventListener: (_: string, listener: () => void) => listeners.add(listener),
+          removeEventListener: (_: string, listener: () => void) => listeners.delete(listener),
+        }) as unknown as MediaQueryList,
+    );
+    return () => {
+      isPortrait = false;
+      act(() => {
+        for (const listener of listeners) listener();
+      });
+    };
+  }
+
+  async function startUpright() {
+    const user = userEvent.setup();
+    const turn = holdPhone(true);
+    await seedCrew();
+    renderGame();
+    await user.click(await screen.findByRole("button", { name: "Start round for Riya" }));
+    await user.click(screen.getByRole("button", { name: "Start" }));
+    expect(screen.getByRole("heading", { name: "Turn your phone sideways" })).toBeInTheDocument();
+    return { user, turn };
+  }
+
+  it("holds the countdown until the phone is sideways", async () => {
+    const { turn } = await startUpright();
+    expect(screen.queryByRole("main", { name: "Forehead round" })).not.toBeInTheDocument();
+    turn();
+    expect(await screen.findByText("Get ready")).toBeInTheDocument();
+  });
+
+  it("can be played upright when the phone won't turn", async () => {
+    const { user } = await startUpright();
+    await user.click(screen.getByRole("button", { name: "Play upright instead" }));
+    expect(screen.getByText("Get ready")).toBeInTheDocument();
+    expect(screen.getByText("3")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "End round" }));
+    expect(screen.getByRole("button", { name: "Start" })).toBeInTheDocument();
   });
 });

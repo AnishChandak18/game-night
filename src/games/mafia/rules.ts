@@ -19,8 +19,7 @@ export interface RoleChoices {
 export type RoleMix = Record<Role, number>;
 
 export function suggestedMafiaCount(playerCount: number): number {
-  if (playerCount >= 10) return 3;
-  return playerCount >= 7 ? 2 : 1;
+  return playerCount >= 10 ? 2 : 1;
 }
 
 export function maxMafiaCount(playerCount: number): number {

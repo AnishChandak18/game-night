@@ -53,18 +53,18 @@ function playNight(dusk: MafiaState, picks: Partial<Record<NightRole, string>>) 
 }
 
 function voteOut(dawn: MafiaState, playerId: string | null) {
-  return run(dawn, { type: "continue", now: 0 }, { type: "openVote" }, { type: "vote", playerId });
+  return run(dawn, { type: "continue", now: 0 }, { type: "openVote", now: 0 }, { type: "vote", playerId });
 }
 
 describe("role mix", () => {
   it.each([
     [6, 1, 3],
-    [7, 2, 3],
-    [8, 2, 4],
-    [9, 2, 5],
-    [10, 3, 5],
-    [11, 3, 6],
-    [12, 3, 7],
+    [7, 1, 4],
+    [8, 1, 5],
+    [9, 1, 6],
+    [10, 2, 6],
+    [11, 2, 7],
+    [12, 2, 8],
   ])("suggests a mix for %i players", (count, mafia, villager) => {
     expect(roleMix(count, suggested)).toEqual({ mafia, doctor: 1, detective: 1, villager });
   });
@@ -80,10 +80,10 @@ describe("role mix", () => {
 
   it("deals exactly that mix", () => {
     const state = atDusk(12);
-    expect(idsWithRole(state, "mafia")).toHaveLength(3);
+    expect(idsWithRole(state, "mafia")).toHaveLength(2);
     expect(idsWithRole(state, "doctor")).toHaveLength(1);
     expect(idsWithRole(state, "detective")).toHaveLength(1);
-    expect(idsWithRole(state, "villager")).toHaveLength(7);
+    expect(idsWithRole(state, "villager")).toHaveLength(8);
   });
 });
 
@@ -195,7 +195,7 @@ describe("day and winning", () => {
         }
         const living = livingIds(dawn);
         const vote = living[(game + days) % living.length] ?? null;
-        state = run(dawn, { type: "openVote" }, { type: "vote", playerId: vote }, { type: "continue", now: 0 });
+        state = run(dawn, { type: "openVote", now: 0 }, { type: "vote", playerId: vote }, { type: "continue", now: 0 });
         days += 1;
         expect(days).toBeLessThan(13);
       }
@@ -243,6 +243,56 @@ describe("restoreMafiaState", () => {
       expect(restored.config.seconds).toBe(300);
     }
     expect(restoreMafiaState(7)).toEqual(initialMafiaState);
+  });
+});
+
+describe("changing your mind and leaving early", () => {
+  const voting = (count = 9) => {
+    const dawn = playNight(atDusk(count), {});
+    return run(dawn, { type: "continue", now: 0 }, { type: "openVote", now: 60_000 });
+  };
+
+  it("goes back from the vote with the time that was left", () => {
+    const back = run(voting(), { type: "backToDiscussion", now: 90_000 });
+    expect(back).toMatchObject({ phase: "discuss", clock: { remainingMs: 120_000, runningSince: 90_000 } });
+  });
+
+  it("lets someone go, then carries on the same day's discussion", () => {
+    const vote = voting();
+    const leaver = first(vote, "villager");
+    const gone = run(vote, { type: "leave", playerId: leaver, now: 60_000 });
+    expect(gone).toMatchObject({ phase: "verdict", hadToGo: true, lastOutId: leaver, firstExit: vote.firstExit });
+    expect(cueFor(gone, (id) => id)?.text).toContain("had to go");
+    expect(restoreMafiaState(structuredClone(gone))).toEqual(gone);
+    const back = run(gone, { type: "continue", now: 70_000 });
+    expect(back).toMatchObject({ phase: "discuss", dayNumber: 1, hadToGo: false, clock: { remainingMs: 120_000 } });
+    expect(livingIds(back)).not.toContain(leaver);
+  });
+
+  it("ends the game when the last Mafia goes home", () => {
+    const vote = voting();
+    const gone = run(vote, { type: "leave", playerId: first(vote, "mafia"), now: 0 }, { type: "continue", now: 0 });
+    expect(gone.phase).toBe("over");
+    expect(winnerOf(gone)).toBe("village");
+  });
+
+  it("only lets people still in leave, and only by day", () => {
+    const dusk = atDusk();
+    expect(run(dusk, { type: "leave", playerId: first(dusk, "villager"), now: 0 })).toBe(dusk);
+    const vote = voting();
+    expect(run(vote, { type: "leave", playerId: vote.outIds[0] ?? "", now: 0 })).toBe(vote);
+  });
+
+  it("leaves them out of the rematch, or returns to setup when too few are left", () => {
+    for (const [count, phase] of [[9, "roles"], [6, "setup"]] as const) {
+      const vote = voting(count);
+      const leaver = first(vote, "mafia");
+      const over = run(vote, { type: "leave", playerId: leaver, now: 0 }, { type: "continue", now: 0 });
+      const rematch = run(over, { type: "rematch", seed: 1 });
+      expect(rematch.phase).toBe(phase);
+      expect(rematch.playerIds).not.toContain(leaver);
+      expect(rematch.config.sittingOutIds).toEqual([leaver]);
+    }
   });
 });
 

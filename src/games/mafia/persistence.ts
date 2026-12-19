@@ -20,10 +20,12 @@ function nightRole(value: unknown): NightRole | null {
   return nightOrder.find((role) => role === value) ?? null;
 }
 
-function restoreFirstExit(saved: unknown, firstOutId: string | undefined): MafiaExit | null {
-  if (!isRecord(saved) || !firstOutId || saved.playerId !== firstOutId) return null;
+function restoreFirstExit(saved: unknown, outIds: readonly string[]): MafiaExit | null {
+  if (!isRecord(saved)) return null;
+  const playerId = outIds.find((id) => id === saved.playerId);
+  if (!playerId) return null;
   if (saved.cause !== "night" && saved.cause !== "vote") return null;
-  return { playerId: firstOutId, day: Math.max(1, savedCount(saved.day)), cause: saved.cause };
+  return { playerId, day: Math.max(1, savedCount(saved.day)), cause: saved.cause };
 }
 
 // Every stage comes back as "paused", so a reload never lands on somebody's secret.
@@ -56,7 +58,7 @@ export function restoreMafiaState(saved: unknown): MafiaState {
   }
   const passIndex = savedCount(saved.passIndex);
   const night = phase === "night" ? restoreNight(saved.night, playerIds) : null;
-  const clock = phase === "discuss" ? restoreClock(saved.clock) : null;
+  const clock = restoreClock(saved.clock);
 
   const isPlayable =
     phase !== "setup" &&
@@ -79,10 +81,11 @@ export function restoreMafiaState(saved: unknown): MafiaState {
     dayNumber: Math.max(1, savedCount(saved.dayNumber)),
     night,
     outIds,
-    firstExit: restoreFirstExit(saved.firstExit, outIds[0]),
+    firstExit: restoreFirstExit(saved.firstExit, outIds),
     checkedIds: savedStrings(saved.checkedIds).filter((id) => playerIds.includes(id)),
     lastProtectedId: playerIds.find((id) => id === saved.lastProtectedId) ?? null,
     lastOutId: playerIds.find((id) => id === saved.lastOutId) ?? null,
+    hadToGo: phase === "verdict" && saved.hadToGo === true,
     clock,
   };
 }

@@ -13,9 +13,9 @@ describe("restoreForeheadState", () => {
       type: "configure",
       changes: { guesserId: "riya", deckId: "people", difficulty: "hard", seconds: 90 },
     });
-    const restored = restoreForeheadState(JSON.parse(JSON.stringify({ ...state, used: { "people:hard": ["Pelé"] } })));
+    const restored = restoreForeheadState(JSON.parse(JSON.stringify({ ...state, used: { "people:hard": ["Pelé"], "people:mixed": ["Pelé", "Sachin"], food: ["Idli"] } })));
     expect(restored.config).toEqual(state.config);
-    expect(restored.used).toEqual({ "people:hard": ["Pelé"] });
+    expect(restored.used).toEqual({ people: ["Pelé", "Sachin"], food: ["Idli"] });
   });
 
   it("replaces unknown settings with defaults", () => {

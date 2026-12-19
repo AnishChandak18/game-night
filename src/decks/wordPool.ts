@@ -19,10 +19,6 @@ export function poolFor(deckId: string, difficulty: DifficultyChoice): string[] 
   return deck ? wordPool(deck, difficulty) : [];
 }
 
-export function usedKey(deckId: string, difficulty: DifficultyChoice): string {
-  return `${deckId}:${difficulty}`;
-}
-
 export function difficultyLabel(difficulty: DifficultyChoice): string {
   return difficultyChoices.find((choice) => choice.value === difficulty)?.label ?? difficulty;
 }

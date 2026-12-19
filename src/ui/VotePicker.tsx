@@ -10,7 +10,7 @@ interface VotePickerProps {
   candidates: readonly TilePerson[];
   noneLabel?: string;
   confirmLabel: (name: string) => string;
-  confirmVariant?: ButtonVariant;
+  confirmVariant?: ButtonVariant | undefined;
   dark?: boolean;
   onConfirm: (playerId: string | null) => void;
 }

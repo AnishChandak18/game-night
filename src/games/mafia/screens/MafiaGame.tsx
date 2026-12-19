@@ -8,9 +8,10 @@ import { randomSeed } from "../../../core/random.ts";
 import { seatedPlayers } from "../../../core/seating.ts";
 import { useSavedGame } from "../../../core/useSavedGame.ts";
 import { holdScreenAwake } from "../../../core/wakeLock.ts";
-import { ConfirmSheet } from "../../../ui/ConfirmSheet.tsx";
+import { EndGameSheet } from "../../../ui/EndGameSheet.tsx";
 import { IconButton } from "../../../ui/IconButton.tsx";
 import { PassRound } from "../../../ui/PassRound.tsx";
+import { TapGuard } from "../../../ui/TapGuard.tsx";
 import {
   finishedGame,
   idsWithRole,
@@ -109,6 +110,7 @@ export function MafiaGame() {
   const { night, clock } = state;
   const living = seatedPlayers(livingIds(state), crewPlayers);
   const roleOf = (id: string): Role => state.roleById[id] ?? "villager";
+  const canLeaveNow = state.phase === "discuss" || state.phase === "vote";
   const gameIsDecided = winnerOf(state) !== null;
 
   const quitButton = (
@@ -199,7 +201,7 @@ export function MafiaGame() {
                 if (settings.vibrationOn) vibrate(vibrationPatterns.timeUp);
               }}
               onVote={() => {
-                dispatch({ type: "openVote" });
+                dispatch({ type: "openVote", now: Date.now() });
               }}
             />
           )
@@ -211,16 +213,19 @@ export function MafiaGame() {
             onVote={(playerId) => {
               dispatch({ type: "vote", playerId });
             }}
+            onBack={() => {
+              dispatch({ type: "backToDiscussion", now: Date.now() });
+            }}
           />
         );
       case "verdict":
         return (
           <LeavingScreen
-            eyebrow="The vote is in"
+            eyebrow={state.hadToGo ? "One fewer" : "The vote is in"}
             line={leavingLine(state, nameOf)}
             leaver={leaver}
             nobodyTitle="No one leaves"
-            nextLabel={gameIsDecided ? "See who won" : "On to the night"}
+            nextLabel={gameIsDecided ? "See who won" : state.hadToGo ? "Back to the discussion" : "On to the night"}
             onNext={moveOn}
           />
         );
@@ -301,21 +306,25 @@ export function MafiaGame() {
   }
 
   return (
-    <>
+    <TapGuard screenKey={[state.phase, state.passIndex, night?.stage, night?.step].join(":")}>
       {renderScreen()}
-      <ConfirmSheet
+      <EndGameSheet
         open={confirmingQuit}
-        title="End this game?"
-        description="This game won't count. Points from earlier games are kept."
-        confirmLabel="End game"
-        onConfirm={() => {
-          setConfirmingQuit(false);
+        description={`This game won't count. Points from earlier games are kept.${
+          canLeaveNow ? "" : " If someone has to leave, wait for the discussion and tap this again."
+        }`}
+        leavers={canLeaveNow ? living : []}
+        leavingDescription="Their role is shown to everyone, and the discussion carries on."
+        onLeave={(playerId) => {
+          dispatch({ type: "leave", playerId, now: Date.now() });
+        }}
+        onEnd={() => {
           dispatch({ type: "quit" });
         }}
         onClose={() => {
           setConfirmingQuit(false);
         }}
       />
-    </>
+    </TapGuard>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { sounds, unlockAudio } from "../../../core/audio.ts";
 import { useGameNight } from "../../../core/gameNightContext.ts";
+import { games } from "../../../core/games.ts";
 import { vibrate, vibrationPatterns } from "../../../core/haptics.ts";
 import type { Player } from "../../../core/players.ts";
 import { randomSeed } from "../../../core/random.ts";
@@ -10,9 +11,11 @@ import { holdScreenAwake } from "../../../core/wakeLock.ts";
 import { pairById } from "../../../decks/questionPairs.ts";
 import { Button } from "../../../ui/Button.tsx";
 import { ConfirmSheet } from "../../../ui/ConfirmSheet.tsx";
+import { EndGameSheet } from "../../../ui/EndGameSheet.tsx";
 import { IconButton } from "../../../ui/IconButton.tsx";
 import { PassRound } from "../../../ui/PassRound.tsx";
-import { imposterReducer, initialImposterState, type ImposterAction, type ImposterState } from "../machine.ts";
+import { TapGuard } from "../../../ui/TapGuard.tsx";
+import { canLeave, imposterReducer, initialImposterState, type ImposterAction, type ImposterState } from "../machine.ts";
 import { restoreImposterState } from "../persistence.ts";
 import { roundPoints, wasCaught } from "../rules.ts";
 import { AnswerScreen } from "./AnswerScreen.tsx";
@@ -207,7 +210,7 @@ export function ImposterGame() {
               }}
               onTimeUp={announceTimeUp}
               onVote={() => {
-                dispatch({ type: "openVote" });
+                dispatch({ type: "openVote", now: Date.now() });
               }}
             />
           )
@@ -218,6 +221,9 @@ export function ImposterGame() {
             players={players}
             onVote={(playerId) => {
               finishWith({ type: "vote", playerId });
+            }}
+            onBack={() => {
+              dispatch({ type: "backToDiscussion", now: Date.now() });
             }}
           />
         );
@@ -262,7 +268,7 @@ export function ImposterGame() {
   }
 
   return (
-    <>
+    <TapGuard screenKey={[state.phase, state.passIndex, state.dealCount, answeringDeal].join(":")}>
       {state.phase === "pass" ? (
         renderPass()
       ) : (
@@ -284,19 +290,24 @@ export function ImposterGame() {
           setConfirming(null);
         }}
       />
-      <ConfirmSheet
+      <EndGameSheet
         open={confirming === "quit"}
-        title="End this game?"
-        description="This round won't count. Points from earlier rounds are kept."
-        confirmLabel="End game"
-        onConfirm={() => {
-          setConfirming(null);
+        description={`This round won't count. Points from earlier rounds are kept.${
+          canLeave(state) ? "" : ` Imposter needs ${String(games.imposter.minPlayers)} players, so nobody can drop out.`
+        }`}
+        leavers={canLeave(state) ? players : []}
+        leavingDescription={`Everyone else gets a new ${promptName} and a new Imposter.`}
+        confirmVariant="accent"
+        onLeave={(playerId) => {
+          dispatch({ type: "leave", playerId, seed: randomSeed() });
+        }}
+        onEnd={() => {
           dispatch({ type: "quit" });
         }}
         onClose={() => {
           setConfirming(null);
         }}
       />
-    </>
+    </TapGuard>
   );
 }

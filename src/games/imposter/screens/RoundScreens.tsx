@@ -128,9 +128,11 @@ export function DiscussScreen({ clock, answersBoard, onClock, onTimeUp, onVote }
 export function VoteScreen({
   players,
   onVote,
+  onBack,
 }: {
   players: readonly Player[];
   onVote: (playerId: string | null) => void;
+  onBack: () => void;
 }) {
   return (
     <>
@@ -142,6 +144,9 @@ export function VoteScreen({
         confirmVariant="accent"
         onConfirm={onVote}
       />
+      <Button variant="ghost" fullWidth onClick={onBack}>
+        Back to the discussion
+      </Button>
     </>
   );
 }

@@ -1,5 +1,6 @@
-import { openDB, type DBSchema, type IDBPDatabase } from "idb";
+import { openDB, type DBSchema, type IDBPDatabase, type IDBPObjectStore, type StoreNames } from "idb";
 import type { Crew } from "./crews.ts";
+import type { GameId } from "./games.ts";
 import type { RoundRecord, RoundSave } from "./rounds.ts";
 import { defaultSettings, type Settings } from "./settings.ts";
 import type { PlayerStats } from "./stats.ts";
@@ -10,10 +11,14 @@ const SETTINGS_KEY = "settings";
 
 export interface SavedGame {
   id: string;
-  gameId: string;
+  gameId: GameId;
   crewId: string | null;
   updatedAt: number;
   state: unknown;
+}
+
+function savedGameId(gameId: GameId, crewId: string | null): string {
+  return `${gameId}:${crewId ?? "none"}`;
 }
 
 interface GameNightSchema extends DBSchema {
@@ -26,11 +31,20 @@ interface GameNightSchema extends DBSchema {
 
 export type GameNightDb = IDBPDatabase<GameNightSchema>;
 
+async function giveGamesToTheirCrews(
+  games: IDBPObjectStore<GameNightSchema, ArrayLike<StoreNames<GameNightSchema>>, "games", "versionchange">,
+): Promise<void> {
+  for (const game of await games.getAll()) {
+    await games.delete(game.id);
+    await games.put({ ...game, id: savedGameId(game.gameId, game.crewId) });
+  }
+}
+
 let dbPromise: Promise<GameNightDb> | null = null;
 
 export function openGameNightDb(): Promise<GameNightDb> {
   dbPromise ??= openDB<GameNightSchema>(DB_NAME, DB_VERSION, {
-    upgrade(db, oldVersion) {
+    upgrade(db, oldVersion, _newVersion, tx) {
       if (oldVersion < 1) {
         db.createObjectStore("crews", { keyPath: "id" });
         db.createObjectStore("stats", { keyPath: "playerId" }).createIndex("byCrew", "crewId");
@@ -39,6 +53,7 @@ export function openGameNightDb(): Promise<GameNightDb> {
       }
       if (oldVersion < 2) {
         db.createObjectStore("rounds", { keyPath: "id" }).createIndex("byCrew", "crewId");
+        void giveGamesToTheirCrews(tx.objectStore("games"));
       }
     },
     blocking() {
@@ -81,17 +96,20 @@ export async function saveCrew(crew: Crew): Promise<void> {
 
 export async function deleteCrewData(crewId: string): Promise<void> {
   const db = await openGameNightDb();
-  const tx = db.transaction(["crews", "stats", "rounds"], "readwrite");
+  const tx = db.transaction(["crews", "stats", "rounds", "games"], "readwrite");
   const statsStore = tx.objectStore("stats");
   const roundsStore = tx.objectStore("rounds");
-  const [playerIds, roundIds] = await Promise.all([
+  const gamesStore = tx.objectStore("games");
+  const [playerIds, roundIds, games] = await Promise.all([
     statsStore.index("byCrew").getAllKeys(crewId),
     roundsStore.index("byCrew").getAllKeys(crewId),
+    gamesStore.getAll(),
   ]);
   await Promise.all([
     tx.objectStore("crews").delete(crewId),
     ...playerIds.map((id) => statsStore.delete(id)),
     ...roundIds.map((id) => roundsStore.delete(id)),
+    ...games.filter((game) => game.crewId === crewId).map((game) => gamesStore.delete(game.id)),
     tx.done,
   ]);
 }
@@ -122,19 +140,14 @@ export async function saveSettings(settings: Settings): Promise<void> {
   await db.put("meta", settings, SETTINGS_KEY);
 }
 
-export async function loadGame(id: string): Promise<SavedGame | undefined> {
+export async function loadGame(gameId: GameId, crewId: string | null): Promise<SavedGame | undefined> {
   const db = await openGameNightDb();
-  return db.get("games", id);
+  return db.get("games", savedGameId(gameId, crewId));
 }
 
-export async function saveGame(game: SavedGame): Promise<void> {
+export async function saveGame(game: Omit<SavedGame, "id">): Promise<void> {
   const db = await openGameNightDb();
-  await db.put("games", game);
-}
-
-export async function deleteGame(id: string): Promise<void> {
-  const db = await openGameNightDb();
-  await db.delete("games", id);
+  await db.put("games", { ...game, id: savedGameId(game.gameId, game.crewId) });
 }
 
 export async function clearAllData(): Promise<void> {

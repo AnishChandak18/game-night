@@ -26,6 +26,17 @@ The Phase 2 gate (phone checks and two group playtests) is still open. It doesn'
 
 **Tests:** upgrading a version 1 database without losing anything, each game's record, saving once only, night boundaries, deletion, and Forehead's rematch.
 
+## Fixes before step 2
+
+A test pass over the live version found six problems worth fixing before adding a game:
+
+- **Forehead** waits for the phone to be sideways before counting down, and can be played upright when it won't turn.
+- **Double taps** no longer press the next screen's button: taps are ignored for half a second after a screen changes. Voting can go back to the discussion with the time that was left.
+- **Someone leaving** is an option under the cross. Mafia carries on the same day's discussion without them, and Imposter deals again. Removing a player from the crew warns first if it would end a game.
+- **Each crew** keeps its own unfinished games and used words, and words no longer come back when the difficulty changes.
+- **Mafia** suggests 1 Mafia for 6 to 9 players and 2 for 10 to 12. This replaces the table in the Phase 2 plan. Check it at the playtests.
+- **Blocked storage** no longer leaves games blank.
+
 ## Step 2. Dumb Charades
 
 **Setup:** two teams, category (Bollywood first, then Food and People), difficulty, turn length (1, 2 or 3 minutes; default 2), and how it ends: 3 or 5 turns per team, or first to 10 points. Default: 3 turns each.

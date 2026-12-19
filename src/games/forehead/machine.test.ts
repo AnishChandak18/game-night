@@ -148,7 +148,7 @@ describe("Forehead word supply", () => {
       { type: "tick", now: START * 2 + 3 * COUNTDOWN_STEP_MS, seed: 99 },
     );
     expect(nextRound.word).not.toBeNull();
-    expect(nextRound.used["food:easy"]).toEqual([nextRound.word]);
+    expect(nextRound.used.food).toEqual([nextRound.word]);
   });
 
   it("carries used words into the next round", () => {
@@ -158,9 +158,12 @@ describe("Forehead word supply", () => {
     expect(played).not.toContain(secondRound.word);
   });
 
-  it("tracks used words per category and difficulty", () => {
-    const state = playing();
-    expect(Object.keys(state.used)).toEqual(["food:easy"]);
+  it("remembers words when the difficulty changes, and refills only the difficulty that ran out", () => {
+    const easy = poolFor("food", "easy");
+    const mixed = playing({ ...configured({ difficulty: "mixed" }), used: { food: easy } });
+    expect(easy).not.toContain(mixed.word);
+    const refilled = playing({ ...configured({ difficulty: "easy" }), used: { food: [...easy, "Kozhukattai"] } });
+    expect(refilled.used.food).toEqual(["Kozhukattai", refilled.word]);
   });
 });
 

@@ -15,7 +15,7 @@ function begin(mode: ImposterMode, seed = 5) {
 
 const seen: ImposterAction = { type: "seen" };
 const answer = (text: string): ImposterAction => ({ type: "answer", text });
-const toVote: ImposterAction[] = [{ type: "startDiscussion", now: 0 }, { type: "openVote" }];
+const toVote: ImposterAction[] = [{ type: "startDiscussion", now: 0 }, { type: "openVote", now: 0 }];
 
 describe("word rounds", () => {
   it("goes from the pass round to clues, discussion and vote", () => {
@@ -29,7 +29,7 @@ describe("word rounds", () => {
     expect(clues.phase).toBe("clues");
     const discussing = run(clues, { type: "startDiscussion", now: 1000 });
     expect(discussing).toMatchObject({ phase: "discuss", clock: { remainingMs: 120_000, runningSince: 1000 } });
-    expect(run(discussing, { type: "openVote" }).phase).toBe("vote");
+    expect(run(discussing, { type: "openVote", now: 0 }).phase).toBe("vote");
   });
 
   it("gives a caught imposter one guess at the word", () => {
@@ -142,5 +142,31 @@ describe("restoreImposterState", () => {
       expect(restored.config.mode).toBe("questions");
     }
     expect(restoreImposterState("nonsense")).toEqual(initialImposterState);
+  });
+});
+
+describe("changing your mind and leaving early", () => {
+  const four = ["riya", "anish", "kabir", "meera"];
+  const passing = (playerIds: string[]) => run(initialImposterState, { type: "begin", playerIds, seed: 5 });
+  const discussing = (playerIds: string[]) =>
+    run(passing(playerIds), ...playerIds.map((): ImposterAction => ({ type: "seen" })), { type: "startDiscussion", now: 0 });
+
+  it("goes back from the vote with the time that was left", () => {
+    const back = run(discussing(four), { type: "openVote", now: 30_000 }, { type: "backToDiscussion", now: 50_000 });
+    expect(back).toMatchObject({ phase: "discuss", clock: { remainingMs: 90_000, runningSince: 50_000 } });
+  });
+
+  it("deals again without whoever left", () => {
+    const before = discussing(four);
+    const after = run(before, { type: "leave", playerId: "kabir", seed: 8 });
+    expect(after).toMatchObject({ phase: "pass", passIndex: 0, round: 1, playerIds: ["riya", "anish", "meera"] });
+    expect(after.prompt).not.toBe(before.prompt);
+    expect(after.imposterId).not.toBe("kabir");
+    expect(after.config.sittingOutIds).toEqual(["kabir"]);
+  });
+
+  it("keeps everyone when only three are playing", () => {
+    const three = discussing(four.slice(0, 3));
+    expect(run(three, { type: "leave", playerId: "riya", seed: 8 })).toBe(three);
   });
 });

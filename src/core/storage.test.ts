@@ -43,7 +43,7 @@ describe("storage", () => {
         db.createObjectStore("meta");
       },
     });
-    const game = { id: "mafia", gameId: "mafia", crewId: "a", updatedAt: 1, state: { phase: "dusk" } };
+    const game = { id: "mafia", gameId: "mafia" as const, crewId: "a", updatedAt: 1, state: { phase: "dusk" } };
     await old.put("crews", crew("a", 1));
     await old.put("stats", statsFor("a", 9)[0]);
     await old.put("games", game);
@@ -54,7 +54,7 @@ describe("storage", () => {
     expect(data.crews).toEqual([crew("a", 1)]);
     expect(data.stats).toEqual(statsFor("a", 9));
     expect(data.settings).toMatchObject({ activeCrewId: "a", soundOn: false });
-    expect(await loadGame("mafia")).toEqual(game);
+    expect(await loadGame("mafia", "a")).toEqual({ ...game, id: "mafia:a" });
     expect(await loadRounds("a")).toEqual([]);
   });
 
@@ -109,8 +109,19 @@ describe("storage", () => {
   });
 
   it("saves in-progress games", async () => {
-    await saveGame({ id: "forehead", gameId: "forehead", crewId: "a", updatedAt: 1, state: { phase: "setup" } });
-    expect((await loadGame("forehead"))?.state).toEqual({ phase: "setup" });
+    await saveGame({ gameId: "forehead", crewId: "a", updatedAt: 1, state: { phase: "setup" } });
+    expect((await loadGame("forehead", "a"))?.state).toEqual({ phase: "setup" });
+  });
+
+  it("keeps each crew's game apart, and deletes it with its crew", async () => {
+    for (const crewId of ["a", "b"]) {
+      await saveCrew(crew(crewId, 1));
+      await saveGame({ gameId: "imposter", crewId, updatedAt: 1, state: { owner: crewId } });
+    }
+    expect((await loadGame("imposter", "a"))?.state).toEqual({ owner: "a" });
+    await deleteCrewData("a");
+    expect(await loadGame("imposter", "a")).toBeUndefined();
+    expect((await loadGame("imposter", "b"))?.state).toEqual({ owner: "b" });
   });
 
   it("clears everything on reset", async () => {

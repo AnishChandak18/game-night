@@ -10,6 +10,7 @@ import { useSavedGame } from "../../../core/useSavedGame.ts";
 import { holdScreenAwake } from "../../../core/wakeLock.ts";
 import { deckById } from "../../../decks/index.ts";
 import { difficultyLabel } from "../../../decks/wordPool.ts";
+import { TapGuard } from "../../../ui/TapGuard.tsx";
 import {
   correctCount,
   countdownValue,
@@ -25,6 +26,7 @@ import { PlayScreen } from "./PlayScreen.tsx";
 import { ReadyScreen } from "./ReadyScreen.tsx";
 import { SetupScreen } from "./SetupScreen.tsx";
 import { SummaryScreen } from "./SummaryScreen.tsx";
+import { TurnScreen } from "./TurnScreen.tsx";
 
 const TICK_MS = 100;
 
@@ -42,6 +44,7 @@ export function ForeheadGame() {
   });
   const [now, setNow] = useState(() => Date.now());
   const [tiltAvailable, setTiltAvailable] = useState(true);
+  const [startRequested, setStartRequested] = useState(false);
   const isPortraitTouch = useMediaQuery("(orientation: portrait) and (pointer: coarse)");
 
   const stateRef = useRef(state);
@@ -69,6 +72,11 @@ export function ForeheadGame() {
   }, [loaded, state.phase, guesser, firstPlayerId, dispatch]);
 
   const live = isLive(state);
+  const isTurning = startRequested && state.phase === "ready";
+
+  useEffect(() => {
+    if (isTurning && !isPortraitTouch) dispatch({ type: "beginCountdown", now: Date.now() });
+  }, [isTurning, isPortraitTouch, dispatch]);
 
   useEffect(() => {
     if (!live) return;
@@ -145,13 +153,17 @@ export function ForeheadGame() {
     }
   }, [state, now]);
 
+  function beginCountdown() {
+    setStartRequested(false);
+    dispatch({ type: "beginCountdown", now: Date.now() });
+  }
+
   function startRound() {
     const permission = requestTiltPermission();
     void unlockAudio();
     void enterLandscapeFullscreen();
-    const startNow = Date.now();
-    setNow(startNow);
-    dispatch({ type: "beginCountdown", now: startNow });
+    if (isPortraitTouch) setStartRequested(true);
+    else beginCountdown();
     void permission.then((result) => {
       setTiltAvailable(result === "granted");
     });
@@ -165,6 +177,7 @@ export function ForeheadGame() {
         points: { [guesser.id]: correct },
       });
     }
+    setStartRequested(false);
     dispatch({ type: "saveRound", playerIds, passOn });
   }
 
@@ -175,68 +188,83 @@ export function ForeheadGame() {
   const nextGuesser = players.find((player) => player.id === nextGuesserId(state.config.guesserId, playerIds));
   const guesserName = guesser?.name ?? "the guesser";
 
-  switch (state.phase) {
-    case "setup":
-      return (
-        <SetupScreen
-          crew={activeCrew}
-          config={state.config}
-          statsByPlayer={statsByPlayer}
-          onConfigure={(changes) => {
-            dispatch({ type: "configure", changes });
-          }}
-          onStart={() => {
-            dispatch({ type: "getReady" });
-          }}
-        />
-      );
-    case "ready":
-      return (
-        <ReadyScreen
-          guesserName={guesserName}
-          roundLabel={`${roundLabel} · ${String(state.config.seconds)}s`}
-          onStart={startRound}
-          onBack={() => {
-            dispatch({ type: "backToSetup" });
-          }}
-        />
-      );
-    case "summary":
-      return (
-        <SummaryScreen
-          guesserName={guesserName}
-          roundLabel={roundLabel}
-          results={state.results}
-          onToggle={(index) => {
-            dispatch({ type: "toggleResult", index });
-          }}
-          nextGuesserName={nextGuesser?.name}
-          onSaveAndPass={() => {
-            saveRound(true);
-          }}
-          onSave={() => {
-            saveRound(false);
-          }}
-          onDiscard={() => {
-            dispatch({ type: "discardRound" });
-          }}
-        />
-      );
-    case "countdown":
-    case "play":
-    case "timeUp":
-      return (
-        <PlayScreen
-          state={state}
-          now={now}
-          cardLabel={roundLabel}
-          tiltAvailable={tiltAvailable}
-          showRotatePrompt={isPortraitTouch}
-          onAnswer={answer}
-          onEnd={() => {
-            dispatch({ type: "endEarly", now: Date.now() });
-          }}
-        />
-      );
+  function renderScreen() {
+    switch (state.phase) {
+      case "setup":
+        return (
+          <SetupScreen
+            crew={activeCrew}
+            config={state.config}
+            statsByPlayer={statsByPlayer}
+            onConfigure={(changes) => {
+              dispatch({ type: "configure", changes });
+            }}
+            onStart={() => {
+              dispatch({ type: "getReady" });
+            }}
+          />
+        );
+      case "ready":
+        if (isTurning) {
+          return (
+            <TurnScreen
+              onPlayUpright={beginCountdown}
+              onBack={() => {
+                setStartRequested(false);
+                exitFullscreen();
+              }}
+            />
+          );
+        }
+        return (
+          <ReadyScreen
+            guesserName={guesserName}
+            roundLabel={`${roundLabel} · ${String(state.config.seconds)}s`}
+            onStart={startRound}
+            onBack={() => {
+              dispatch({ type: "backToSetup" });
+            }}
+          />
+        );
+      case "summary":
+        return (
+          <SummaryScreen
+            guesserName={guesserName}
+            roundLabel={roundLabel}
+            results={state.results}
+            onToggle={(index) => {
+              dispatch({ type: "toggleResult", index });
+            }}
+            nextGuesserName={nextGuesser?.name}
+            onSaveAndPass={() => {
+              saveRound(true);
+            }}
+            onSave={() => {
+              saveRound(false);
+            }}
+            onDiscard={() => {
+              dispatch({ type: "discardRound" });
+            }}
+          />
+        );
+      case "countdown":
+      case "play":
+      case "timeUp":
+        return (
+          <PlayScreen
+            state={state}
+            now={now}
+            cardLabel={roundLabel}
+            tiltAvailable={tiltAvailable}
+            onAnswer={answer}
+            onEnd={() => {
+              setStartRequested(false);
+              dispatch({ type: "endEarly", now: Date.now() });
+            }}
+          />
+        );
+    }
   }
+
+  return <TapGuard screenKey={`${state.phase}:${String(isTurning)}`}>{renderScreen()}</TapGuard>;
 }

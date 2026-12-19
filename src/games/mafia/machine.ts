@@ -1,4 +1,5 @@
-import { startClock, type DiscussionClock } from "../../core/discussionClock.ts";
+import { pauseClock, resumeClock, startClock, type DiscussionClock } from "../../core/discussionClock.ts";
+import { games } from "../../core/games.ts";
 import { seededShuffle } from "../../core/random.ts";
 import type { FinishedRound, MafiaExit } from "../../core/rounds.ts";
 import { toggleSittingOut } from "../../core/seating.ts";
@@ -46,6 +47,7 @@ export interface MafiaState {
   checkedIds: string[];
   lastProtectedId: string | null;
   lastOutId: string | null;
+  hadToGo: boolean;
   clock: DiscussionClock | null;
 }
 
@@ -61,7 +63,9 @@ export type MafiaAction =
   | { type: "closeCheck" }
   | { type: "continue"; now: number }
   | { type: "setClock"; clock: DiscussionClock }
-  | { type: "openVote" }
+  | { type: "openVote"; now: number }
+  | { type: "backToDiscussion"; now: number }
+  | { type: "leave"; playerId: string; now: number }
   | { type: "vote"; playerId: string | null }
   | { type: "rematch"; seed: number }
   | { type: "quit" };
@@ -80,6 +84,7 @@ export const initialMafiaState: MafiaState = {
   checkedIds: [],
   lastProtectedId: null,
   lastOutId: null,
+  hadToGo: false,
   clock: null,
 };
 
@@ -115,12 +120,11 @@ export function finishedGame(state: MafiaState): FinishedRound | null {
 
 function takeOut(state: MafiaState, playerId: string | null, cause: MafiaExit["cause"]): MafiaState {
   if (!playerId) return { ...state, lastOutId: null };
-  const isFirst = state.outIds.length === 0;
   return {
     ...state,
     lastOutId: playerId,
     outIds: [...state.outIds, playerId],
-    firstExit: isFirst ? { playerId, day: state.dayNumber, cause } : state.firstExit,
+    firstExit: state.firstExit ?? { playerId, day: state.dayNumber, cause },
   };
 }
 
@@ -160,6 +164,11 @@ function toDawn(state: MafiaState, night: Night): MafiaState {
   const protectedId = night.picks.doctor ?? null;
   const outId = target && target !== protectedId ? target : null;
   return takeOut({ ...state, phase: "dawn", night: null, lastProtectedId: protectedId }, outId, "night");
+}
+
+function discussAgain(state: MafiaState, now: number): MafiaState {
+  const clock = state.clock ?? startClock(state.config.seconds, now);
+  return { ...state, phase: "discuss", lastOutId: null, hadToGo: false, clock: resumeClock(clock, now) };
 }
 
 export function toSetup(state: MafiaState): MafiaState {
@@ -224,6 +233,7 @@ export function mafiaReducer(state: MafiaState, action: MafiaAction): MafiaState
     case "continue":
       if (state.phase !== "dawn" && state.phase !== "verdict") return state;
       if (winnerOf(state)) return { ...state, phase: "over" };
+      if (state.hadToGo) return discussAgain(state, action.now);
       if (state.phase === "verdict") {
         return { ...state, phase: "dusk", dayNumber: state.dayNumber + 1, lastOutId: null };
       }
@@ -233,17 +243,36 @@ export function mafiaReducer(state: MafiaState, action: MafiaAction): MafiaState
       return state.phase === "discuss" ? { ...state, clock: action.clock } : state;
 
     case "openVote":
-      return state.phase === "discuss" ? { ...state, phase: "vote", clock: null } : state;
+      return state.phase === "discuss" ? { ...state, phase: "vote", clock: state.clock && pauseClock(state.clock, action.now) } : state;
+
+    case "backToDiscussion":
+      return state.phase === "vote" ? discussAgain(state, action.now) : state;
+
+    case "leave":
+      if (state.phase !== "discuss" && state.phase !== "vote") return state;
+      if (!livingIds(state).includes(action.playerId)) return state;
+      return {
+        ...state,
+        phase: "verdict",
+        hadToGo: true,
+        lastOutId: action.playerId,
+        outIds: [...state.outIds, action.playerId],
+        clock: state.clock && pauseClock(state.clock, action.now),
+        config: { ...state.config, sittingOutIds: [...state.config.sittingOutIds, action.playerId] },
+      };
 
     case "vote": {
       if (state.phase !== "vote") return state;
       const outId = action.playerId;
       if (outId !== null && !livingIds(state).includes(outId)) return state;
-      return takeOut({ ...state, phase: "verdict" }, outId, "vote");
+      return takeOut({ ...state, phase: "verdict", clock: null }, outId, "vote");
     }
 
-    case "rematch":
-      return state.phase === "over" ? dealRoles(state, state.playerIds, action.seed) : state;
+    case "rematch": {
+      if (state.phase !== "over") return state;
+      const staying = state.playerIds.filter((id) => !state.config.sittingOutIds.includes(id));
+      return staying.length < games.mafia.minPlayers ? toSetup(state) : dealRoles(state, staying, action.seed);
+    }
 
     case "quit":
       return state.phase === "setup" ? state : toSetup(state);

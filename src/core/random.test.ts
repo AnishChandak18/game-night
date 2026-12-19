@@ -36,6 +36,10 @@ describe("drawUnused", () => {
     });
   });
 
+  it("refills only its own part of a shared list", () => {
+    expect(drawUnused(["a"], ["hard", "a"], 1)).toEqual({ item: "a", used: ["hard", "a"] });
+  });
+
   it("returns null for an empty pool", () => {
     expect(drawUnused([], [], 1)).toBeNull();
   });

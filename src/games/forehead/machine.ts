@@ -1,5 +1,5 @@
 import { seededShuffle } from "../../core/random.ts";
-import { poolFor, usedKey, type DifficultyChoice } from "../../decks/wordPool.ts";
+import { poolFor, type DifficultyChoice } from "../../decks/wordPool.ts";
 import {
   ANSWER_LOCKOUT_MS,
   COUNTDOWN_FROM,
@@ -61,17 +61,16 @@ export const initialForeheadState: ForeheadState = {
 
 function drawWord(state: ForeheadState, seed: number): ForeheadState {
   const { deckId, difficulty } = state.config;
-  const key = usedKey(deckId, difficulty);
   let queue = state.queue;
   let used = state.used;
 
   if (queue.length === 0) {
     const pool = poolFor(deckId, difficulty);
     const playedThisRound = new Set(state.results.map((result) => result.word));
-    const usedBefore = new Set(used[key] ?? []);
+    const usedBefore = new Set(used[deckId] ?? []);
     let fresh = pool.filter((word) => !usedBefore.has(word) && !playedThisRound.has(word));
     if (fresh.length === 0) {
-      used = { ...used, [key]: [] };
+      used = { ...used, [deckId]: (used[deckId] ?? []).filter((word) => !pool.includes(word)) };
       fresh = pool.filter((word) => !playedThisRound.has(word));
     }
     if (fresh.length === 0) fresh = pool;
@@ -83,12 +82,12 @@ function drawWord(state: ForeheadState, seed: number): ForeheadState {
     ...state,
     word,
     queue: queue.slice(0, -1),
-    used: word ? { ...used, [key]: [...(used[key] ?? []), word] } : used,
+    used: word ? { ...used, [deckId]: [...(used[deckId] ?? []), word] } : used,
   };
 }
 
 export function countdownValue(state: ForeheadState, now: number): number {
-  return Math.max(1, COUNTDOWN_FROM - Math.floor((now - state.phaseStartedAt) / COUNTDOWN_STEP_MS));
+  return Math.max(1, COUNTDOWN_FROM - Math.floor(Math.max(0, now - state.phaseStartedAt) / COUNTDOWN_STEP_MS));
 }
 
 export function secondsLeft(state: ForeheadState, now: number): number {

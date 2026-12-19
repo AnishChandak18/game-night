@@ -18,7 +18,7 @@ const playerIds = players.map((player) => player.id);
 async function renderGame(state?: ImposterState, crewPlayers = players) {
   await saveCrew({ id: "squad", name: "Squad", createdAt: 1, updatedAt: 1, players: crewPlayers });
   await saveSettings({ ...defaultSettings, activeCrewId: "squad", soundOn: false, vibrationOn: false });
-  if (state) await saveGame({ id: "imposter", gameId: "imposter", crewId: "squad", updatedAt: 1, state });
+  if (state) await saveGame({ gameId: "imposter", crewId: "squad", updatedAt: 1, state });
   return render(
     <GameNightProvider>
       <MemoryRouter>
@@ -45,7 +45,7 @@ async function peek() {
 }
 
 const seen: ImposterAction = { type: "seen" };
-const wordVote = () => stateAfter("words", seen, seen, seen, { type: "startDiscussion", now: 0 }, { type: "openVote" });
+const wordVote = () => stateAfter("words", seen, seen, seen, { type: "startDiscussion", now: 0 }, { type: "openVote", now: 0 });
 
 describe("ImposterGame", () => {
   beforeAll(() => {
@@ -159,7 +159,7 @@ describe("ImposterGame", () => {
   it("shows both questions once the imposter gets away", async () => {
     const user = userEvent.setup();
     const answer: ImposterAction = { type: "answer", text: "2" };
-    const state = stateAfter("questions", answer, answer, answer, { type: "startDiscussion", now: 0 }, { type: "openVote" });
+    const state = stateAfter("questions", answer, answer, answer, { type: "startDiscussion", now: 0 }, { type: "openVote", now: 0 });
     await renderGame(state);
     await user.click(await screen.findByRole("button", { name: "It's a tie" }));
     const confirm = screen.getAllByRole("button", { name: "It's a tie" }).at(-1);

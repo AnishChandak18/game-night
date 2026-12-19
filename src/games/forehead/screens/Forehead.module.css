@@ -313,28 +313,55 @@
   pointer-events: none;
 }
 
-.rotatePrompt {
-  position: fixed;
-  inset: 0;
-  z-index: 5;
+@media (orientation: portrait) {
+  .wordCard {
+    left: 16px;
+    right: 24px;
+  }
+
+  .tiltNotice {
+    right: 50%;
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 52px);
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+    transform: translateX(50%);
+  }
+}
+
+.turn {
+  min-height: 100dvh;
+  padding: calc(18px + env(safe-area-inset-top)) var(--screen-pad) calc(22px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 16px;
-  padding: 32px;
   background: var(--ink);
   color: var(--paper);
   text-align: center;
 }
 
-.rotatePrompt h2 {
+.turnTitle {
   font-size: 34px;
 }
 
-.rotatePrompt p {
+.turnText {
+  max-width: 340px;
   margin: 0;
   color: var(--muted-on-ink);
+}
+
+.turnActions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.onInk {
+  border-color: var(--paper);
+  color: var(--paper);
 }
 
 .rotateIcon {

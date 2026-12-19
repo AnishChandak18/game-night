@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { MAX_CREW_NAME_LENGTH } from "../core/crews.ts";
+import { games, type GameId } from "../core/games.ts";
 import { useGameNight } from "../core/gameNightContext.ts";
 import { MAX_PLAYER_NAME_LENGTH } from "../core/players.ts";
 import { championIds } from "../core/stats.ts";
+import { unfinishedGamesWith } from "../core/unfinishedGames.ts";
 import { Avatar } from "../ui/Avatar.tsx";
 import { Button, ButtonLink } from "../ui/Button.tsx";
 import { Chip, ChipGroup } from "../ui/Chip.tsx";
@@ -18,7 +20,7 @@ import { NameForm } from "./NameForm.tsx";
 type SheetState =
   | { kind: "addPlayer" }
   | { kind: "editPlayer"; playerId: string }
-  | { kind: "removePlayer"; playerId: string }
+  | { kind: "removePlayer"; playerId: string; endsGames: GameId[] }
   | { kind: "newCrew" }
   | { kind: "editCrew" }
   | { kind: "deleteCrew" }
@@ -31,6 +33,11 @@ export function Crew() {
   const closeSheet = () => {
     setSheet(null);
   };
+
+  async function askToRemove(playerId: string) {
+    const endsGames = activeCrew ? await unfinishedGamesWith(playerId, activeCrew.id).catch(() => []) : [];
+    setSheet({ kind: "removePlayer", playerId, endsGames });
+  }
 
   useEffect(() => {
     document.title = "Who's in?";
@@ -146,7 +153,7 @@ export function Crew() {
             secondaryAction={{
               label: `Remove ${sheetPlayer.name}`,
               onClick: () => {
-                setSheet({ kind: "removePlayer", playerId: sheetPlayer.id });
+                void askToRemove(sheetPlayer.id);
               },
             }}
           />
@@ -156,7 +163,11 @@ export function Crew() {
       <Sheet
         open={sheet?.kind === "removePlayer" && !!sheetPlayer}
         title={`Remove ${sheetPlayer?.name ?? "player"}?`}
-        description="Their scores are removed too."
+        description={
+          sheet?.kind === "removePlayer" && sheet.endsGames.length > 0
+            ? `They're in an unfinished game of ${sheet.endsGames.map((id) => games[id].name).join(" and ")}, and removing them ends it. Their scores go too. To play on without them, open the game, tap the cross and choose "Someone's leaving".`
+            : "Their scores are removed too."
+        }
         onClose={closeSheet}
       >
         <SheetActions>

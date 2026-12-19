@@ -13,14 +13,13 @@ interface PlayScreenProps {
   now: number;
   cardLabel: string;
   tiltAvailable: boolean;
-  showRotatePrompt: boolean;
   onAnswer: (correct: boolean) => void;
   onEnd: () => void;
 }
 
 const LONG_WORD_LENGTH = 18;
 
-export function PlayScreen({ state, now, cardLabel, tiltAvailable, showRotatePrompt, onAnswer, onEnd }: PlayScreenProps) {
+export function PlayScreen({ state, now, cardLabel, tiltAvailable, onAnswer, onEnd }: PlayScreenProps) {
   const isPlaying = state.phase === "play";
   const flash = isPlaying && isLocked(state, now) ? lastResult(state) : undefined;
 
@@ -124,14 +123,6 @@ export function PlayScreen({ state, now, cardLabel, tiltAvailable, showRotatePro
 
       {!tiltAvailable && state.phase !== "timeUp" && (
         <span className={styles.tiltNotice}>Tilt is off on this phone, so tap instead.</span>
-      )}
-
-      {showRotatePrompt && (
-        <div className={styles.rotatePrompt} role="alert">
-          <Icon name="arrowRight" size={48} className={styles.rotateIcon} />
-          <h2>Turn your phone sideways</h2>
-          <p>Forehead plays in landscape. The clock is already running.</p>
-        </div>
       )}
     </main>
   );

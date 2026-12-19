@@ -22,7 +22,7 @@ const stateAfter = (...actions: MafiaAction[]) => actions.reduce(mafiaReducer, i
 async function renderGame(state?: MafiaState, soundOn = false) {
   await saveCrew({ id: "squad", name: "Squad", createdAt: 1, updatedAt: 1, players });
   await saveSettings({ ...defaultSettings, activeCrewId: "squad", soundOn, vibrationOn: false });
-  if (state) await saveGame({ id: "mafia", gameId: "mafia", crewId: "squad", updatedAt: 1, state });
+  if (state) await saveGame({ gameId: "mafia", crewId: "squad", updatedAt: 1, state });
   return render(
     <GameNightProvider>
       <MemoryRouter>
@@ -117,6 +117,19 @@ describe("MafiaGame", () => {
     expect(screen.getByRole("button", { name: "Hold to open" })).toBeInTheDocument();
   });
 
+  it("plays on when someone has to leave during the discussion", async () => {
+    const dawn = { ...stateAfter(...dealt), phase: "dawn" as const };
+    const [villager] = idsWithRole(dawn, "villager");
+    await renderGame(mafiaReducer(dawn, { type: "continue", now: Date.now() }));
+    await userEvent.click(await screen.findByRole("button", { name: "End this game" }));
+    await click("Someone's leaving");
+    await click(nameOf(villager));
+    await click(`Play on without ${nameOf(villager)}`);
+    expect(screen.getByText(new RegExp(`${nameOf(villager)} had to go`))).toBeInTheDocument();
+    await click("Back to the discussion");
+    expect(screen.getByText(/among the 5 of you/)).toBeInTheDocument();
+  });
+
   it("never reopens on a secret after a reload at night", async () => {
     const atCheck = stateAfter(...dealt, { type: "startNight" }, { type: "wake" });
     await renderGame(atCheck);
@@ -166,6 +179,6 @@ describe("MafiaGame", () => {
     expect(spoken[1]).toMatch(/^Mafia, open your eyes/);
     vi.useRealTimers();
     vi.unstubAllGlobals();
-    expect(await loadGame("mafia")).toBeDefined();
+    expect(await loadGame("mafia", "squad")).toBeDefined();
   });
 });
