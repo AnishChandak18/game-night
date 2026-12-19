@@ -200,3 +200,15 @@ a.tile:active {
   background: var(--white);
   font-size: 14px;
 }
+
+.awardsCard {
+  background: var(--yellow);
+}
+
+.awardsTitle {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+}

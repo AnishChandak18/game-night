@@ -2,12 +2,15 @@ import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router";
 import { APP_NAME } from "../core/appInfo.ts";
 import { useGameNight } from "../core/gameNightContext.ts";
+import { MIN_ROUNDS_FOR_A_NIGHT } from "../core/nights.ts";
+import { useCrewRounds } from "../core/useCrewRounds.ts";
 import { games, type GameInfo } from "../core/games.ts";
 import { AvatarStack } from "../ui/Avatar.tsx";
 import { Badge } from "../ui/Chip.tsx";
 import { cx } from "../ui/cx.ts";
 import { Icon } from "../ui/Icon.tsx";
 import { IconLink } from "../ui/IconButton.tsx";
+import { Crown } from "../ui/Crown.tsx";
 import { StickerCard } from "../ui/StickerCard.tsx";
 import { AppNotices } from "./AppNotices.tsx";
 import { Awning, CharadesArt, ForeheadArt, ImposterArt, MafiaArt } from "./GameArt.tsx";
@@ -35,6 +38,21 @@ function CrewPill() {
       <AvatarStack people={players} />
       <span className={styles.crewSummary}>{players.length} playing tonight</span>
       <span className={styles.crewEdit}>Edit</span>
+    </Link>
+  );
+}
+
+function AwardsCard() {
+  const roundsTonight = useCrewRounds()?.tonight.length ?? 0;
+  if (roundsTonight < MIN_ROUNDS_FOR_A_NIGHT) return null;
+  return (
+    <Link to="/awards" className={cx(styles.crewPill, styles.awardsCard)}>
+      <Crown size={38} />
+      <span className={styles.crewSummary}>
+        <span className={styles.awardsTitle}>Tonight&apos;s awards</span>
+        {roundsTonight} rounds played
+      </span>
+      <Icon name="arrowRight" />
     </Link>
   );
 }
@@ -162,6 +180,7 @@ export function Home() {
 
       <AppNotices />
       <CrewPill />
+      <AwardsCard />
       <FeaturedMafia />
 
       <div className={styles.grid}>

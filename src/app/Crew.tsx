@@ -125,6 +125,11 @@ export function Crew() {
       </p>
 
       <div className={styles.spacer} />
+      {players.length > 0 && (
+        <ButtonLink to="/crew/stats" variant="secondary" fullWidth>
+          Crew stats
+        </ButtonLink>
+      )}
       <ButtonLink to="/" size="hero" fullWidth trailingIcon="arrowRight">
         Let&apos;s play
       </ButtonLink>

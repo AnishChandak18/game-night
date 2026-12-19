@@ -1,0 +1,166 @@
+.screen {
+  min-height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(18px + env(safe-area-inset-top)) var(--screen-pad) calc(22px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.crewName {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--red-text);
+  overflow-wrap: anywhere;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sectionTitle {
+  font-size: 22px;
+}
+
+.ranking,
+.games {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.row,
+.game {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 8px 14px 8px 10px;
+  border: var(--border);
+  border-radius: 18px;
+  background: var(--white);
+}
+
+.row:first-child {
+  background: var(--yellow);
+  box-shadow: var(--shadow-sm);
+}
+
+.person {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  min-width: 0;
+}
+
+.name {
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.game .name {
+  flex: 1;
+  font-size: 15px;
+}
+
+.nights {
+  flex-basis: 100%;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.points {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.swatch {
+  flex: none;
+  width: 14px;
+  height: 30px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.versus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  text-align: center;
+}
+
+.versus .hint {
+  grid-column: 1 / -1;
+}
+
+.versusSide {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+
+.versusName {
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.versusScore {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted-on-paper);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.spacer {
+  flex: 1;
+}

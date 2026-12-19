@@ -44,9 +44,9 @@ export function Settings() {
 
       <h2 className={styles.sectionTitle}>Data</h2>
       <p className={styles.about}>
-        Names, scores and answers stay on this phone. When you&apos;re online, the app sends anonymous counts to
-        Vercel, which hosts it: which screens were opened, whether it was installed, and basics like phone type
-        and rough location.
+        Names, scores and answers stay on this phone, unless you share a picture of your awards. When you&apos;re
+        online, the app sends anonymous counts to Vercel, which hosts it: which screens were opened, whether it was
+        installed, and basics like phone type, city and the site that linked here.
       </p>
       <Button
         variant="secondary"

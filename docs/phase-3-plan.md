@@ -99,6 +99,12 @@ A test pass over the live version found six problems worth fixing before adding 
 
 **Tests:** every award, ties, nights with one game, players since removed, the champion, head-to-head, and share with its fallback.
 
+**Added while building:**
+- The awards open once 3 rounds have been played, and a night needs 3 rounds to count in crew stats.
+- When more than four awards were earned, the app picks the four that reach the most people.
+- Points from before the round history count in the totals, but not in nights, rounds or head-to-head. Crew stats says so.
+- The Settings note now mentions the shared picture, and that the counts include city and linking site.
+
 ## Step 5. Launch build
 
 - Home: Dumb Charades becomes playable and loses its "Soon" badge.

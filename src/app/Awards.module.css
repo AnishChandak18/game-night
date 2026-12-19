@@ -1,0 +1,164 @@
+.screen {
+  position: relative;
+  min-height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  overflow: hidden;
+  padding: calc(18px + env(safe-area-inset-top)) var(--screen-pad) calc(22px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.confetti {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.header {
+  position: relative;
+  min-height: 52px;
+  padding: 0 52px;
+  text-align: center;
+}
+
+.back {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red-text);
+  overflow-wrap: anywhere;
+}
+
+.title {
+  margin-top: 4px;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.lead {
+  position: relative;
+  margin: 8px 0 0;
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.champion {
+  position: relative;
+  margin: 26px 8px 0;
+  padding: 30px 16px 18px;
+  border: var(--border-hero);
+  border-radius: 26px;
+  background: var(--red);
+  box-shadow: var(--shadow-lg);
+  color: var(--white);
+  text-align: center;
+}
+
+.crown {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.crown path {
+  fill: var(--yellow);
+}
+
+.championLabel,
+.championSummary {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.championLabel {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.championName {
+  margin: 10px 0 12px;
+  font-family: var(--font-display);
+  font-size: 60px;
+  font-weight: 800;
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.mediumName {
+  font-size: 40px;
+}
+
+.longName {
+  font-size: 28px;
+}
+
+.awards {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.awardTitle {
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+.awardDetail {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.notice {
+  position: relative;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.notice:empty {
+  display: none;
+}
+
+.actions {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 12px;
+}
+
+.oneMore {
+  padding: 0 10px;
+  color: var(--yellow);
+}

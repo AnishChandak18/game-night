@@ -178,6 +178,11 @@ export function GameNightProvider({ children }: { children: ReactNode }) {
         commit({ ...snapshot, stats }, () => storage.saveRound({ round, stats: updated }));
       },
 
+      async loadCrewRounds(crewId) {
+        await writeQueue.current;
+        return storage.loadRounds(crewId);
+      },
+
       updateSettings(changes) {
         const snapshot = current();
         const settings = { ...snapshot.settings, ...changes };

@@ -40,6 +40,32 @@ export const iconPaths = {
       <circle cx="18" cy="16" r="3" />
     </>
   ),
+  bolt: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
+  disguise: (
+    <>
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+      <path d="M9 12h6" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M21 21l-4.3-4.3" />
+    </>
+  ),
+  ghost: (
+    <>
+      <path d="M12 3a6 6 0 0 0-6 6v12l3-2 3 2 3-2 3 2V9a6 6 0 0 0-6-6z" />
+      <path d="M10 10h.01M14 10h.01" />
+    </>
+  ),
+  star: <path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z" />,
+  exit: (
+    <>
+      <path d="M10 4H5v16h5" />
+      <path d="M10 12h10M16 8l4 4-4 4" />
+    </>
+  ),
   share: (
     <>
       <path d="M12 3v12M7 8l5-5 5 5" />
