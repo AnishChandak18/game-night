@@ -1,9 +1,10 @@
-import { useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Button } from "./Button.tsx";
 import { cx } from "./cx.ts";
 import { cssColour, textColourOn, type SurfaceColour } from "./colours.ts";
 import { initialsOf } from "./names.ts";
 import styles from "./PassScreen.module.css";
+import { useHold } from "./useHold.ts";
 
 interface PassScreenProps {
   playerName: string;
@@ -20,8 +21,6 @@ interface PassScreenProps {
   className?: string | undefined;
 }
 
-const holdKeys = new Set([" ", "Enter"]);
-
 export function PassScreen({
   playerName,
   gameName,
@@ -36,36 +35,11 @@ export function PassScreen({
   children,
   className,
 }: PassScreenProps) {
-  const [isHolding, setIsHolding] = useState(false);
   const [hasPeeked, setHasPeeked] = useState(false);
-
-  function open() {
-    if (isHolding) return;
-    setIsHolding(true);
+  const { isHolding, holdProps } = useHold(() => {
     setHasPeeked(true);
     onReveal?.();
-  }
-
-  function seal() {
-    setIsHolding(false);
-  }
-
-  function startHold(event: PointerEvent<HTMLButtonElement>) {
-    event.currentTarget.setPointerCapture(event.pointerId);
-    open();
-  }
-
-  function keyDown(event: KeyboardEvent<HTMLButtonElement>) {
-    if (!holdKeys.has(event.key)) return;
-    event.preventDefault();
-    if (!event.repeat) open();
-  }
-
-  function keyUp(event: KeyboardEvent<HTMLButtonElement>) {
-    if (!holdKeys.has(event.key)) return;
-    event.preventDefault();
-    seal();
-  }
+  });
 
   const showDone = hasPeeked && !isHolding;
 
@@ -129,17 +103,7 @@ export function PassScreen({
           leadingIcon="eye"
           className={styles.holdButton}
           style={showDone ? undefined : { boxShadow: `4px 4px 0 ${cssColour("yellow")}` }}
-          aria-pressed={isHolding}
-          onPointerDown={startHold}
-          onPointerUp={seal}
-          onPointerCancel={seal}
-          onLostPointerCapture={seal}
-          onKeyDown={keyDown}
-          onKeyUp={keyUp}
-          onBlur={seal}
-          onContextMenu={(event) => {
-            event.preventDefault();
-          }}
+          {...holdProps}
         >
           {showDone ? "Hold to look again" : "Hold to open"}
         </Button>

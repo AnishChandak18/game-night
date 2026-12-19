@@ -17,6 +17,12 @@ export type RoundFacts =
       firstExit: MafiaExit | null;
       detectiveId: string | null;
       mafiaFound: number;
+    }
+  | {
+      game: "charades";
+      teams: [string[], string[]];
+      scores: [number, number];
+      guessedByActor: Record<string, number>;
     };
 
 export interface FinishedRound {

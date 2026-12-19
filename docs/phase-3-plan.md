@@ -58,6 +58,11 @@ A test pass over the live version found six problems worth fixing before adding 
 
 **Tests:** team splitting, both endings, draws, actor rotation, no repeats, corrections, and resuming mid-turn without showing the title.
 
+**Added while building:**
+- Each winner gets 2 crew points. A draw gives everyone 1.
+- The clock can be paused, and **Someone's leaving** works while that team still has two players left.
+- A rematch keeps the teams, and the other team starts.
+
 ## Step 3. How-to-play cards
 
 - Three short cards per game: the aim, what happens in a round, and how you score. Each has one small drawing in the app's style.

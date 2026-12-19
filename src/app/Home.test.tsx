@@ -24,7 +24,7 @@ describe("Home", () => {
     expect(screen.getByRole("link", { name: /^The big one\s*Mafia/ })).toHaveAttribute("href", "/play/mafia");
     expect(screen.getByRole("link", { name: /Forehead/ })).toHaveAttribute("href", "/play/forehead");
     expect(screen.getByRole("link", { name: /^Imposter/ })).toHaveAttribute("href", "/play/imposter");
-    expect(screen.getByRole("group", { name: "Dumb Charades, coming soon" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Dumb Charades/ })).toHaveAttribute("href", "/play/charades");
     expect(screen.getByRole("group", { name: "Antakshari, coming after launch" })).toBeInTheDocument();
     expect(await screen.findByRole("link", { name: /Add who's playing/ })).toHaveAttribute("href", "/crew");
   });

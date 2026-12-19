@@ -68,15 +68,16 @@ describe("Crew setup", () => {
 
   it("warns before a removal that would end an unfinished game", async () => {
     const user = userEvent.setup();
-    const players = ["Riya", "Anish", "Kabir"].map((name) => ({ id: name, name, colour: "yellow" as const }));
+    const players = ["Riya", "Anish", "Kabir", "Meera"].map((name) => ({ id: name, name, colour: "yellow" as const }));
     await saveCrew({ id: "squad", name: "Squad", createdAt: 1, updatedAt: 1, players });
     await saveSettings({ ...defaultSettings, activeCrewId: "squad" });
     const state = { phase: "discuss", playerIds: ["Riya", "Anish"] };
     await saveGame({ gameId: "mafia", crewId: "squad", updatedAt: 1, state });
     await saveGame({ gameId: "imposter", crewId: "squad", updatedAt: 1, state: { ...state, phase: "result" } });
+    await saveGame({ gameId: "charades", crewId: "squad", updatedAt: 1, state: { phase: "act", teams: [["Meera"], []] } });
     renderCrew();
 
-    for (const [name, warning] of [["Riya", /unfinished game of Mafia, and removing them ends it/], ["Kabir", /^Their scores are removed too/]] as const) {
+    for (const [name, warning] of [["Riya", /unfinished game of Mafia, and removing them ends it/], ["Meera", /unfinished game of Dumb Charades/], ["Kabir", /^Their scores are removed too/]] as const) {
       await user.click(await screen.findByRole("button", { name: new RegExp(`^${name}`) }));
       await user.click(screen.getByRole("button", { name: `Remove ${name}` }));
       const dialog = await screen.findByRole("dialog", { name: `Remove ${name}?` });

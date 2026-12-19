@@ -1,0 +1,259 @@
+.stage {
+  min-height: 100dvh;
+  background: var(--teal);
+  color: var(--ink);
+}
+
+.content {
+  min-height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(18px + env(safe-area-inset-top)) var(--screen-pad) calc(22px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header,
+.headerEnd,
+.clockRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header {
+  justify-content: space-between;
+  min-height: var(--tap-min);
+}
+
+.clockRow {
+  justify-content: center;
+}
+
+.gameName {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.bigTitle {
+  font-size: 42px;
+  overflow-wrap: anywhere;
+}
+
+.lead,
+.acting {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.acting {
+  text-align: center;
+  font-weight: 700;
+}
+
+.scores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.scorePlaying {
+  box-shadow: var(--shadow-md);
+}
+
+.scoreNumber {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.titleCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+  padding: 18px;
+  border: var(--border-hero);
+  border-radius: var(--radius-hero);
+  background: var(--paper);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  transform: rotate(-1.5deg);
+}
+
+.title {
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.secretNote {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted-on-paper);
+}
+
+.bigNumber {
+  font-family: var(--font-display);
+  font-size: 84px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.titleNote {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hold {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px;
+}
+
+.results,
+.points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap-min);
+  padding: 6px 14px 6px 10px;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  background: var(--yellow);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.missed {
+  background: var(--white);
+  color: var(--muted-on-paper);
+  text-decoration: line-through;
+}
+
+.points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 6px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.teamColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.team {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 10px;
+  border: var(--border);
+  border-radius: var(--radius-card);
+}
+
+.teamName {
+  font-size: 18px;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: var(--tap-min);
+  padding: 4px 10px 4px 6px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--ink);
+  touch-action: manipulation;
+}
+
+.memberName {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-height: 640px) {
+  .content {
+    gap: 10px;
+  }
+
+  .titleCard {
+    min-height: 110px;
+    padding: 12px;
+  }
+
+  .bigNumber {
+    font-size: 56px;
+  }
+}
