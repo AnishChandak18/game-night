@@ -64,6 +64,17 @@
   color: var(--red-text);
 }
 
+.featuredLink {
+  display: block;
+  border-radius: 24px;
+  text-decoration: none;
+  transition: transform 80ms ease-out;
+}
+
+.featuredLink:active {
+  transform: translate(2px, 2px);
+}
+
 .featured {
   position: relative;
   min-height: 176px;

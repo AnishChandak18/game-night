@@ -40,39 +40,36 @@ function CrewPill() {
 }
 
 function FeaturedMafia() {
+  const { activeCrew } = useGameNight();
   const mafia = games.mafia;
+  const crewSize = activeCrew?.players.length ?? 0;
+  const suitsCrew = crewSize >= mafia.minPlayers && crewSize <= mafia.maxPlayers;
   return (
-    <StickerCard
-      as="section"
-      colour="ink"
-      shadowColour="red"
-      shadow="lg"
-      padded={false}
-      className={styles.featured}
-      aria-label={`${mafia.name}, coming soon`}
-    >
-      <MafiaArt className={styles.featuredArt} />
-      <Badge colour="yellow">Coming soon</Badge>
-      <div className={styles.featuredName}>{mafia.name}</div>
-      <div className={styles.featuredTagline}>{mafia.tagline}</div>
-      <div className={styles.featuredMeta}>
-        {mafia.playersLabel} · {mafia.lengthLabel}
-      </div>
-    </StickerCard>
+    <Link to="/play/mafia" className={styles.featuredLink}>
+      <StickerCard colour="ink" shadowColour="red" shadow="lg" padded={false} className={styles.featured}>
+        <MafiaArt className={styles.featuredArt} />
+        <Badge colour="yellow">{suitsCrew ? `Perfect for ${crewSize}` : "The big one"}</Badge>
+        <div className={styles.featuredName}>{mafia.name}</div>
+        <div className={styles.featuredTagline}>{mafia.tagline}</div>
+        <div className={styles.featuredMeta}>
+          {mafia.playersLabel} · {mafia.lengthLabel}
+        </div>
+      </StickerCard>
+    </Link>
   );
 }
 
 interface GameTileProps {
   game: GameInfo;
   art: ReactNode;
-  to?: string;
 }
 
-function GameTile({ game, art, to }: GameTileProps) {
+function GameTile({ game, art }: GameTileProps) {
+  const isPlayable = game.availability === "playable";
   const content = (
     <>
       {art}
-      {!to && (
+      {!isPlayable && (
         <span className={styles.tileBadge}>
           <Badge>Soon</Badge>
         </span>
@@ -88,9 +85,9 @@ function GameTile({ game, art, to }: GameTileProps) {
 
   const tileStyle = { background: `var(--${game.colour})`, border: "var(--border)", boxShadow: "var(--shadow-md)" };
 
-  if (to) {
+  if (isPlayable) {
     return (
-      <Link to={to} className={styles.tile} style={tileStyle}>
+      <Link to={`/play/${game.id}`} className={styles.tile} style={tileStyle}>
         {content}
       </Link>
     );
@@ -168,7 +165,7 @@ export function Home() {
       <FeaturedMafia />
 
       <div className={styles.grid}>
-        <GameTile game={games.forehead} art={<ForeheadArt className={styles.tileArt} />} to="/play/forehead" />
+        <GameTile game={games.forehead} art={<ForeheadArt className={styles.tileArt} />} />
         <GameTile game={games.imposter} art={<ImposterArt className={styles.tileArt} />} />
         <GameTile game={games.charades} art={<CharadesArt className={styles.tileArt} />} />
         <AntakshariTile />

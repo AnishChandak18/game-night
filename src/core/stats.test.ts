@@ -12,6 +12,12 @@ describe("stats", () => {
     expect(totalPoints(stats)).toBe(7);
   });
 
+  it("counts points from every game towards the crown", () => {
+    const riya = recordRound(recordRound(emptyStats("riya", "crew"), "mafia", 2), "imposter", 2);
+    const anish = recordRound(emptyStats("anish", "crew"), "forehead", 3);
+    expect([...championIds(["riya", "anish"], new Map([["riya", riya], ["anish", anish]]))]).toEqual(["riya"]);
+  });
+
   it("crowns nobody before anyone scores", () => {
     expect(championIds(["a", "b"], statsMap([["a", 0]])).size).toBe(0);
   });
