@@ -60,8 +60,11 @@ export function ImposterGame() {
 
   function finishWith(action: ImposterAction) {
     const next: ImposterState = imposterReducer(state, action);
-    if (state.phase !== "result" && next.phase === "result") {
-      for (const [playerId, points] of Object.entries(roundPoints(next))) recordRound(playerId, "imposter", points);
+    if (state.phase !== "result" && next.phase === "result" && next.imposterId) {
+      recordRound({
+        facts: { game: "imposter", imposterId: next.imposterId, caught: wasCaught(next) },
+        points: roundPoints(next),
+      });
     }
     dispatch(action);
   }

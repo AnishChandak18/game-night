@@ -154,7 +154,7 @@ describe("Forehead word supply", () => {
   it("carries used words into the next round", () => {
     const firstRound = run(answerMany(playing(), [true, true]), { type: "endEarly", now: PLAY_AT + 9000 });
     const played = firstRound.results.map((result) => result.word);
-    const secondRound = playing(run(firstRound, { type: "saveRound", playerIds: ["riya", "anish"] }));
+    const secondRound = playing(run(firstRound, { type: "saveRound", playerIds: ["riya", "anish"], passOn: false }));
     expect(played).not.toContain(secondRound.word);
   });
 
@@ -173,7 +173,7 @@ describe("Forehead summary", () => {
   });
 
   it("rotates the guesser on save and clears the round", () => {
-    const saved = run(summary(), { type: "saveRound", playerIds: ["riya", "anish", "kabir"] });
+    const saved = run(summary(), { type: "saveRound", playerIds: ["riya", "anish", "kabir"], passOn: false });
     expect(saved.phase).toBe("setup");
     expect(saved.config.guesserId).toBe("anish");
     expect(saved.results).toEqual([]);

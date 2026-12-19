@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { GameNightProvider } from "../../../core/GameNightProvider.tsx";
 import { defaultSettings } from "../../../core/settings.ts";
-import { loadAll, loadGame, saveCrew, saveGame, saveSettings } from "../../../core/storage.ts";
+import { loadAll, loadGame, loadRounds, saveCrew, saveGame, saveSettings } from "../../../core/storage.ts";
 import { idsWithRole, initialMafiaState, mafiaReducer, type MafiaAction, type MafiaState } from "../machine.ts";
 import { MafiaGame } from "./MafiaGame.tsx";
 import { SETTLE_MS } from "./useNarration.ts";
@@ -102,6 +102,17 @@ describe("MafiaGame", () => {
       const points = Object.fromEntries((await loadAll()).stats.map((entry) => [entry.playerId, entry.pointsByGame.mafia]));
       expect(points).toEqual(Object.fromEntries(playerIds.map((id) => [id, id === mafia ? 0 : 2])));
     });
+    expect((await loadRounds("squad")).map((round) => round.facts)).toEqual([
+      {
+        game: "mafia",
+        winner: "village",
+        mafiaIds: [mafia],
+        outIds: [victim, mafia],
+        firstExit: { playerId: victim, day: 1, cause: "night" },
+        detectiveId: idsWithRole(state, "detective")[0],
+        mafiaFound: 1,
+      },
+    ]);
     await click("Play again");
     expect(screen.getByRole("button", { name: "Hold to open" })).toBeInTheDocument();
   });

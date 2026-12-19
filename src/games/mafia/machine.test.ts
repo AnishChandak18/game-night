@@ -1,4 +1,5 @@
 import {
+  finishedGame,
   idsWithRole,
   initialMafiaState,
   livingIds,
@@ -242,5 +243,45 @@ describe("restoreMafiaState", () => {
       expect(restored.config.seconds).toBe(300);
     }
     expect(restoreMafiaState(7)).toEqual(initialMafiaState);
+  });
+});
+
+describe("what a finished game remembers", () => {
+  it("nothing until somebody has won", () => {
+    expect(finishedGame(atDusk())).toBeNull();
+  });
+
+  it("who left first, and how, across quiet nights", () => {
+    const dusk = atDusk();
+    const saved = first(dusk, "villager");
+    const quiet = voteOut(playNight(dusk, { mafia: saved, doctor: saved }), null);
+    expect(quiet.firstExit).toBeNull();
+    const secondDusk = run(quiet, { type: "continue", now: 0 });
+    const doctor = first(dusk, "doctor");
+    const dawn = playNight(secondDusk, { mafia: saved, doctor });
+    expect(dawn.firstExit).toEqual({ playerId: saved, day: 2, cause: "night" });
+    expect(voteOut(dawn, doctor).firstExit).toEqual(dawn.firstExit);
+  });
+
+  it("each Mafia the Detective found, once", () => {
+    const dusk = atDusk();
+    const mafia = first(dusk, "mafia");
+    let state = voteOut(playNight(dusk, { detective: mafia }), null);
+    state = playNight(run(state, { type: "continue", now: 0 }), { detective: mafia });
+    expect(state.checkedIds).toEqual([mafia, mafia]);
+    const mafiaIds = idsWithRole(state, "mafia");
+    const over = { ...state, outIds: mafiaIds };
+    expect(finishedGame(over)?.facts).toMatchObject({ winner: "village", mafiaIds, mafiaFound: 1 });
+  });
+
+  it("survives a reload, and copes with a game saved before this was recorded", () => {
+    const dawn = playNight(atDusk(), { mafia: first(atDusk(), "villager"), doctor: first(atDusk(), "doctor") });
+    expect(restoreMafiaState(structuredClone(dawn))).toMatchObject({
+      firstExit: dawn.firstExit,
+      checkedIds: dawn.checkedIds,
+    });
+    const { firstExit, checkedIds, ...older } = dawn;
+    expect([firstExit, checkedIds.length]).toEqual([dawn.firstExit, 1]);
+    expect(restoreMafiaState(older)).toMatchObject({ phase: "dawn", firstExit: null, checkedIds: [] });
   });
 });

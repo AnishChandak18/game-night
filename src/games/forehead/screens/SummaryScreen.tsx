@@ -8,12 +8,23 @@ interface SummaryScreenProps {
   guesserName: string;
   roundLabel: string;
   results: readonly RoundResult[];
+  nextGuesserName: string | undefined;
   onToggle: (index: number) => void;
+  onSaveAndPass: () => void;
   onSave: () => void;
   onDiscard: () => void;
 }
 
-export function SummaryScreen({ guesserName, roundLabel, results, onToggle, onSave, onDiscard }: SummaryScreenProps) {
+export function SummaryScreen({
+  guesserName,
+  roundLabel,
+  results,
+  nextGuesserName,
+  onToggle,
+  onSaveAndPass,
+  onSave,
+  onDiscard,
+}: SummaryScreenProps) {
   const points = correctCount({ results: [...results] });
   return (
     <main className={styles.portrait}>
@@ -54,7 +65,17 @@ export function SummaryScreen({ guesserName, roundLabel, results, onToggle, onSa
 
       <div className={styles.spacer} />
       <div className={styles.actions}>
-        <Button size="hero" fullWidth onClick={onSave}>
+        {nextGuesserName && (
+          <Button size="hero" fullWidth trailingIcon="arrowRight" onClick={onSaveAndPass}>
+            {nextGuesserName === guesserName ? "Save and play again" : `Save and pass to ${nextGuesserName}`}
+          </Button>
+        )}
+        <Button
+          variant={nextGuesserName ? "secondary" : "primary"}
+          size={nextGuesserName ? "md" : "hero"}
+          fullWidth
+          onClick={onSave}
+        >
           Save score
         </Button>
         <Button variant="ghost" fullWidth onClick={onDiscard}>

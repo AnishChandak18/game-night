@@ -43,7 +43,7 @@ export type ForeheadAction =
   | { type: "answer"; correct: boolean; now: number; seed: number }
   | { type: "endEarly"; now: number }
   | { type: "toggleResult"; index: number }
-  | { type: "saveRound"; playerIds: readonly string[] }
+  | { type: "saveRound"; playerIds: readonly string[]; passOn: boolean }
   | { type: "discardRound" }
   | { type: "resume"; now: number };
 
@@ -186,12 +186,12 @@ export function foreheadReducer(state: ForeheadState, action: ForeheadAction): F
       };
     }
 
-    case "saveRound":
+    case "saveRound": {
       if (state.phase !== "summary") return state;
-      return toSetup({
-        ...state,
-        config: { ...state.config, guesserId: nextGuesserId(state.config.guesserId, action.playerIds) },
-      });
+      const guesserId = nextGuesserId(state.config.guesserId, action.playerIds);
+      const saved = toSetup({ ...state, config: { ...state.config, guesserId } });
+      return action.passOn && guesserId ? { ...saved, phase: "ready" } : saved;
+    }
 
     case "discardRound":
       return state.phase === "summary" ? toSetup(state) : state;

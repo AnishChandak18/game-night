@@ -11,7 +11,15 @@ import { holdScreenAwake } from "../../../core/wakeLock.ts";
 import { ConfirmSheet } from "../../../ui/ConfirmSheet.tsx";
 import { IconButton } from "../../../ui/IconButton.tsx";
 import { PassRound } from "../../../ui/PassRound.tsx";
-import { idsWithRole, initialMafiaState, livingIds, mafiaReducer, pickableIds, winnerOf } from "../machine.ts";
+import {
+  finishedGame,
+  idsWithRole,
+  initialMafiaState,
+  livingIds,
+  mafiaReducer,
+  pickableIds,
+  winnerOf,
+} from "../machine.ts";
 import { cueFor, leavingLine } from "../narration.ts";
 import { restoreMafiaState } from "../persistence.ts";
 import { gamePoints, type Role } from "../rules.ts";
@@ -70,12 +78,8 @@ export function MafiaGame() {
   function moveOn() {
     const now = Date.now();
     const next = mafiaReducer(state, { type: "continue", now });
-    const winner = next.phase === "over" ? winnerOf(next) : null;
-    if (winner) {
-      for (const [playerId, points] of Object.entries(gamePoints(next.roleById, winner))) {
-        recordRound(playerId, "mafia", points);
-      }
-    }
+    const finished = next.phase === "over" ? finishedGame(next) : null;
+    if (finished) recordRound(finished);
     dispatch({ type: "continue", now });
   }
 

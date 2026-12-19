@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
 import type { Crew } from "./crews.ts";
-import type { GameId } from "./games.ts";
 import type { NameError } from "./players.ts";
+import type { FinishedRound } from "./rounds.ts";
 import type { Settings } from "./settings.ts";
 import type { PlayerStats } from "./stats.ts";
 
@@ -15,7 +15,7 @@ export interface GameNightActions {
   renameCrew: (crewId: string, name: string) => NameError | null;
   deleteCrew: (crewId: string) => void;
   selectCrew: (crewId: string) => void;
-  recordRound: (playerId: string, game: GameId, points: number) => void;
+  recordRound: (round: FinishedRound) => void;
   updateSettings: (changes: Partial<Settings>) => void;
   resetAllData: () => Promise<void>;
 }

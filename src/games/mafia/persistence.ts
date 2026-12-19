@@ -1,5 +1,6 @@
 import { restoreClock } from "../../core/discussionClock.ts";
 import { isRecord } from "../../core/isRecord.ts";
+import type { MafiaExit } from "../../core/rounds.ts";
 import { savedCount, savedStrings } from "../../core/savedValues.ts";
 import { initialMafiaState, phases, type MafiaConfig, type MafiaState, type Night } from "./machine.ts";
 import { discussionChoices, nightOrder, roles, type NightRole, type Role } from "./rules.ts";
@@ -17,6 +18,12 @@ function restoreConfig(saved: Record<string, unknown>): MafiaConfig {
 
 function nightRole(value: unknown): NightRole | null {
   return nightOrder.find((role) => role === value) ?? null;
+}
+
+function restoreFirstExit(saved: unknown, firstOutId: string | undefined): MafiaExit | null {
+  if (!isRecord(saved) || !firstOutId || saved.playerId !== firstOutId) return null;
+  if (saved.cause !== "night" && saved.cause !== "vote") return null;
+  return { playerId: firstOutId, day: Math.max(1, savedCount(saved.day)), cause: saved.cause };
 }
 
 // Every stage comes back as "paused", so a reload never lands on somebody's secret.
@@ -61,6 +68,8 @@ export function restoreMafiaState(saved: unknown): MafiaState {
     (phase !== "discuss" || clock !== null);
   if (!isPlayable) return atSetup;
 
+  const outIds = savedStrings(saved.outIds).filter((id) => playerIds.includes(id));
+
   return {
     ...atSetup,
     phase,
@@ -69,7 +78,9 @@ export function restoreMafiaState(saved: unknown): MafiaState {
     passIndex,
     dayNumber: Math.max(1, savedCount(saved.dayNumber)),
     night,
-    outIds: savedStrings(saved.outIds).filter((id) => playerIds.includes(id)),
+    outIds,
+    firstExit: restoreFirstExit(saved.firstExit, outIds[0]),
+    checkedIds: savedStrings(saved.checkedIds).filter((id) => playerIds.includes(id)),
     lastProtectedId: playerIds.find((id) => id === saved.lastProtectedId) ?? null,
     lastOutId: playerIds.find((id) => id === saved.lastOutId) ?? null,
     clock,

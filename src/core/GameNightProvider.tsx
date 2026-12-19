@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import * as crewOps from "./crews.ts";
 import { DEFAULT_CREW_NAME, type Crew } from "./crews.ts";
 import { GameNightContext, type GameNightActions, type GameNightValue, type LoadStatus } from "./gameNightContext.ts";
-import type { GameId } from "./games.ts";
 import { newId } from "./ids.ts";
 import type { NameError } from "./players.ts";
 import { defaultSettings, type Settings } from "./settings.ts";
@@ -154,7 +153,7 @@ export function GameNightProvider({ children }: { children: ReactNode }) {
           snapshot.settings.activeCrewId === crewId ? (crews[0]?.id ?? null) : snapshot.settings.activeCrewId;
         const settings = { ...snapshot.settings, activeCrewId };
         commit({ crews, stats, settings }, async () => {
-          await storage.deleteCrewAndStats(crewId);
+          await storage.deleteCrewData(crewId);
           await storage.saveSettings(settings);
         });
       },
@@ -166,13 +165,17 @@ export function GameNightProvider({ children }: { children: ReactNode }) {
         commit({ ...snapshot, settings }, () => storage.saveSettings(settings));
       },
 
-      recordRound(playerId: string, game: GameId, points: number) {
+      recordRound({ facts, points }) {
         const snapshot = current();
-        const crew = snapshot.crews.find((candidate) => candidate.players.some((player) => player.id === playerId));
+        const crew = activeCrewOf(snapshot);
         if (!crew) return;
-        const updated = addRoundToStats(snapshot.stats.get(playerId) ?? emptyStats(playerId, crew.id), game, points);
-        const stats = new Map(snapshot.stats).set(playerId, updated);
-        commit({ ...snapshot, stats }, () => storage.saveStats(updated));
+        const updated = Object.entries(points).map(([playerId, scored]) =>
+          addRoundToStats(snapshot.stats.get(playerId) ?? emptyStats(playerId, crew.id), facts.game, scored),
+        );
+        const stats = new Map(snapshot.stats);
+        for (const entry of updated) stats.set(entry.playerId, entry);
+        const round = { id: newId(), crewId: crew.id, playedAt: Date.now(), facts, points };
+        commit({ ...snapshot, stats }, () => storage.saveRound({ round, stats: updated }));
       },
 
       updateSettings(changes) {

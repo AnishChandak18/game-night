@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { GameNightProvider } from "../../../core/GameNightProvider.tsx";
 import { defaultSettings } from "../../../core/settings.ts";
-import { loadAll, saveCrew, saveGame, saveSettings } from "../../../core/storage.ts";
+import { loadAll, loadRounds, saveCrew, saveGame, saveSettings } from "../../../core/storage.ts";
 import { pairById, questionPairs } from "../../../decks/questionPairs.ts";
 import { imposterReducer, initialImposterState, type ImposterAction, type ImposterState } from "../machine.ts";
 import { ImposterGame } from "./ImposterGame.tsx";
@@ -151,6 +151,9 @@ describe("ImposterGame", () => {
     );
     expect(await screen.findByRole("heading", { name: "Imposter caught!" })).toBeInTheDocument();
     expect((await loadAll()).stats.map((entry) => entry.roundsByGame.imposter)).toEqual([1, 1, 1]);
+    expect((await loadRounds("squad")).map((round) => round.facts)).toEqual([
+      { game: "imposter", imposterId: state.imposterId, caught: true },
+    ]);
   });
 
   it("shows both questions once the imposter gets away", async () => {

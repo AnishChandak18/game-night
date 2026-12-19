@@ -1,7 +1,9 @@
 import { startClock, type DiscussionClock } from "../../core/discussionClock.ts";
 import { seededShuffle } from "../../core/random.ts";
+import type { FinishedRound, MafiaExit } from "../../core/rounds.ts";
 import { toggleSittingOut } from "../../core/seating.ts";
 import {
+  gamePoints,
   nightOrder,
   roleMix,
   roles,
@@ -40,6 +42,8 @@ export interface MafiaState {
   dayNumber: number;
   night: Night | null;
   outIds: string[];
+  firstExit: MafiaExit | null;
+  checkedIds: string[];
   lastProtectedId: string | null;
   lastOutId: string | null;
   clock: DiscussionClock | null;
@@ -72,6 +76,8 @@ export const initialMafiaState: MafiaState = {
   dayNumber: 1,
   night: null,
   outIds: [],
+  firstExit: null,
+  checkedIds: [],
   lastProtectedId: null,
   lastOutId: null,
   clock: null,
@@ -87,6 +93,35 @@ export function idsWithRole(state: Pick<MafiaState, "playerIds" | "roleById">, r
 
 export function winnerOf(state: MafiaState): Side | null {
   return winnerAmong(livingIds(state).flatMap((id) => state.roleById[id] ?? []));
+}
+
+export function finishedGame(state: MafiaState): FinishedRound | null {
+  const winner = winnerOf(state);
+  if (!winner) return null;
+  const mafiaIds = idsWithRole(state, "mafia");
+  return {
+    facts: {
+      game: "mafia",
+      winner,
+      mafiaIds,
+      outIds: state.outIds,
+      firstExit: state.firstExit,
+      detectiveId: idsWithRole(state, "detective")[0] ?? null,
+      mafiaFound: mafiaIds.filter((id) => state.checkedIds.includes(id)).length,
+    },
+    points: gamePoints(state.roleById, winner),
+  };
+}
+
+function takeOut(state: MafiaState, playerId: string | null, cause: MafiaExit["cause"]): MafiaState {
+  if (!playerId) return { ...state, lastOutId: null };
+  const isFirst = state.outIds.length === 0;
+  return {
+    ...state,
+    lastOutId: playerId,
+    outIds: [...state.outIds, playerId],
+    firstExit: isFirst ? { playerId, day: state.dayNumber, cause } : state.firstExit,
+  };
 }
 
 export function pickableIds(state: MafiaState, role: NightRole): string[] {
@@ -124,14 +159,7 @@ function toDawn(state: MafiaState, night: Night): MafiaState {
   const target = night.picks.mafia;
   const protectedId = night.picks.doctor ?? null;
   const outId = target && target !== protectedId ? target : null;
-  return {
-    ...state,
-    phase: "dawn",
-    night: null,
-    lastProtectedId: protectedId,
-    lastOutId: outId,
-    outIds: outId ? [...state.outIds, outId] : state.outIds,
-  };
+  return takeOut({ ...state, phase: "dawn", night: null, lastProtectedId: protectedId }, outId, "night");
 }
 
 export function toSetup(state: MafiaState): MafiaState {
@@ -180,7 +208,13 @@ export function mafiaReducer(state: MafiaState, action: MafiaAction): MafiaState
       if (night?.stage !== "awake" || !night.step) return state;
       if (!pickableIds(state, night.step).includes(action.playerId)) return state;
       const picked: Night = { ...night, picks: { ...night.picks, [night.step]: action.playerId } };
-      if (night.step === "detective") return { ...state, night: { ...picked, stage: "checked" } };
+      if (night.step === "detective") {
+        return {
+          ...state,
+          checkedIds: [...state.checkedIds, action.playerId],
+          night: { ...picked, stage: "checked" },
+        };
+      }
       return nextStep(state, picked);
     }
 
@@ -205,12 +239,7 @@ export function mafiaReducer(state: MafiaState, action: MafiaAction): MafiaState
       if (state.phase !== "vote") return state;
       const outId = action.playerId;
       if (outId !== null && !livingIds(state).includes(outId)) return state;
-      return {
-        ...state,
-        phase: "verdict",
-        lastOutId: outId,
-        outIds: outId ? [...state.outIds, outId] : state.outIds,
-      };
+      return takeOut({ ...state, phase: "verdict" }, outId, "vote");
     }
 
     case "rematch":

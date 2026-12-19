@@ -15,6 +15,7 @@ import {
   countdownValue,
   foreheadReducer,
   initialForeheadState,
+  nextGuesserId,
   secondsLeft,
   type ForeheadState,
 } from "../machine.ts";
@@ -156,15 +157,22 @@ export function ForeheadGame() {
     });
   }
 
-  function saveRound() {
-    if (guesser) recordRound(guesser.id, "forehead", correctCount(stateRef.current));
-    dispatch({ type: "saveRound", playerIds });
+  function saveRound(passOn: boolean) {
+    if (guesser) {
+      const correct = correctCount(state);
+      recordRound({
+        facts: { game: "forehead", guesserId: guesser.id, correct, seconds: state.config.seconds },
+        points: { [guesser.id]: correct },
+      });
+    }
+    dispatch({ type: "saveRound", playerIds, passOn });
   }
 
   if (!loaded) return null;
 
   const deckLabel = deckById(state.config.deckId)?.label ?? "";
   const roundLabel = `${deckLabel} · ${difficultyLabel(state.config.difficulty)}`;
+  const nextGuesser = players.find((player) => player.id === nextGuesserId(state.config.guesserId, playerIds));
   const guesserName = guesser?.name ?? "the guesser";
 
   switch (state.phase) {
@@ -202,7 +210,13 @@ export function ForeheadGame() {
           onToggle={(index) => {
             dispatch({ type: "toggleResult", index });
           }}
-          onSave={saveRound}
+          nextGuesserName={nextGuesser?.name}
+          onSaveAndPass={() => {
+            saveRound(true);
+          }}
+          onSave={() => {
+            saveRound(false);
+          }}
           onDiscard={() => {
             dispatch({ type: "discardRound" });
           }}
